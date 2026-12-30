@@ -71,6 +71,84 @@ if (!calm) {
     .forEach(el => reveal(el, 'reveal-photo'));
 }
 
+/* Hero slider: the photo slides while its headline and text change with it.
+   Dots, arrows, arrow keys, mouse drag and swipe all work. It plays by itself until the visitor takes over. */
+const hero = $('.hero');
+if (hero) {
+  const HOLD = 6500;
+  const slides = $$('.slide', hero), chapters = $$('.chapter', hero), dots = $$('.dots button', hero);
+  const pause = $('[data-hero=pause]', hero), n = slides.length;
+  let on = 0, playing = false, timer;
+
+  // Shortest way round, so the last slide runs straight on into the first
+  const place = () => slides.forEach((el, i) => {
+    const at = ((i - on + 2 + n) % n) - 2, was = +el.style.getPropertyValue('--at');
+    el.classList.toggle('no-slide', Math.abs(at - was) > 2);
+    el.style.setProperty('--at', at);
+  });
+  const queue = () => { clearTimeout(timer); if (playing) timer = setTimeout(advance, HOLD); };
+  const go = to => {
+    on = (to + n) % n;
+    place();
+    [slides, chapters].forEach(set => set.forEach((el, i) => el.classList.toggle('is-on', i === on)));
+    slides.forEach((el, i) => el.setAttribute('aria-hidden', i !== on));
+    dots.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    queue();
+  };
+  function advance() {
+    const img = $('img', slides[(on + 1) % n]);
+    if (document.hidden || !img.complete || !img.naturalWidth) queue(); else go(on + 1);
+  }
+  const setPlaying = state => {
+    playing = state;
+    hero.classList.toggle('is-playing', playing);
+    pause.setAttribute('aria-label', playing ? 'Pause slides' : 'Play slides');
+    $('.chapters', hero).setAttribute('aria-live', playing ? 'off' : 'polite');
+    queue();
+  };
+  const take = to => { setPlaying(false); go(to); };
+
+  dots.forEach((b, i) => b.addEventListener('click', () => take(i)));
+  $('[data-hero=prev]', hero).addEventListener('click', () => take(on - 1));
+  $('[data-hero=next]', hero).addEventListener('click', () => take(on + 1));
+  pause.addEventListener('click', () => setPlaying(!playing));
+  $('.hero-nav', hero).addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') take(on + 1);
+    if (e.key === 'ArrowLeft') take(on - 1);
+  });
+
+  let from = null, dx = 0;
+  const release = e => {
+    if (from === null) return;
+    from = null;
+    hero.classList.remove('is-dragging');
+    hero.style.removeProperty('--drag');
+    if (e.type === 'pointerup' && Math.abs(dx) > Math.min(90, innerWidth / 6)) take(on + (dx < 0 ? 1 : -1)); else queue();
+  };
+  hero.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button || e.target.closest('a, button')) return;
+    from = e.clientX; dx = 0;
+    clearTimeout(timer);
+    hero.setPointerCapture(e.pointerId);
+  });
+  hero.addEventListener('pointermove', e => {
+    if (from === null) return;
+    dx = e.clientX - from;
+    if (Math.abs(dx) > 5) hero.classList.add('is-dragging');
+    hero.style.setProperty('--drag', dx + 'px');
+  });
+  hero.addEventListener('pointerup', release);
+  hero.addEventListener('pointercancel', release);
+
+  const start = () => {
+    $$('[data-srcset]', hero).forEach(el => { el.srcset = el.dataset.srcset; });
+    $('.hero-nav', hero).hidden = false;
+    setPlaying(!calm);
+  };
+  go(0);
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+}
+
 /* Services page: mark the unit being read in the section links */
 const unitLinks = $$('.unit-nav a');
 if (unitLinks.length) {

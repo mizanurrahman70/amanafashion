@@ -86,7 +86,7 @@ address { font-style: normal; }
 
 /* Every photograph shares one quiet grade, so phone shots and studio shots sit together */
 .photo { overflow: hidden; background: var(--stone); }
-.photo img, .product-photo img, .mosaic img, .hero-photo { filter: saturate(.84) contrast(1.03); }
+.photo img, .product-photo img, .mosaic img { filter: saturate(.84) contrast(1.03); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Header ---------- */
@@ -109,17 +109,41 @@ address { font-style: normal; }
 .is-solid .nav-cta { border-color: var(--navy); }
 .is-solid .nav-cta:hover { color: var(--white); background: var(--navy); }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; display: flex; align-items: flex-end; min-height: max(36rem, 100svh); overflow: hidden; background: var(--navy); color: var(--white); }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-/* The lower half of the photo is white cloth, so the overlay deepens there */
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0f212ea3, #0f212e1a 24%, #0f212e40 48%, #0f212ecc 80%, #0f212eeb); }
-.hero-text { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gap); align-items: end; padding-block: 8rem clamp(2.5rem, 5vw, 4.5rem); }
-.hero h1 { grid-column: 1 / span 8; font-size: var(--h1); line-height: 1.04; letter-spacing: -.04em; }
-.hero h1 span { display: block; }
-.hero-side { grid-column: 9 / -1; }
-.hero-side p { max-width: 27rem; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+/* ---------- Hero slider ----------
+   main.js sets --at on each slide: 0 is on screen, -1 and 1 wait on either side. --drag follows the finger. */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(38rem, 100svh); overflow: hidden; background: var(--navy); color: var(--white); touch-action: pan-y; cursor: grab; }
+.hero.is-dragging { cursor: grabbing; user-select: none; }
+.slides { position: absolute; inset: 0; }
+.slide { --at: 1; position: absolute; inset: 0; transform: translateX(calc(var(--at) * 100% + var(--drag, 0px))); transition: transform .95s var(--ease); }
+.slide.is-on { --at: 0; }
+.slide.no-slide, .is-dragging .slide { transition: none; }
+.slide img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.84) contrast(1.03); }
+/* White cloth fills the lower half of these photos, so the overlay deepens there */
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0f212ea3, #0f212e1a 24%, #0f212e40 48%, #0f212ecc 78%, #0f212eeb); }
+.hero-text { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.75rem var(--gap); align-items: center; padding-block: 8rem clamp(1.75rem, 3.5vw, 3rem); }
+/* Every chapter shares one cell, so nothing jumps when the text changes */
+.chapters { grid-column: 1 / -1; display: grid; }
+.chapter { grid-area: 1 / 1; display: grid; align-items: end; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+.chapters, .chapter { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.chapter { grid-column: 1 / -1; }
+.chapter.is-on { visibility: visible; opacity: 1; transition: opacity .5s .3s, visibility 0s .3s; }
+.hero :is(h1, h2) { grid-column: 1 / span 8; font-size: var(--h1); line-height: 1.04; letter-spacing: -.04em; }
+.hero :is(h1, h2) span { display: block; }
+.chapter p { grid-column: 9 / -1; max-width: 27rem; }
+.hero-actions { grid-column: 9 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.hero-nav { grid-column: 1 / span 8; grid-row: 2; display: flex; align-items: center; gap: .25rem; margin-left: -.75rem; }
+.hero-nav[hidden] { display: none; }
+.hero-nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.hero-nav svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+[data-hero=prev]:hover svg { transform: translateX(-3px); }
+[data-hero=next]:hover svg { transform: translateX(3px); }
+.dots { display: flex; }
+.dots button { width: 1.75rem; }
+.dots button::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--white); opacity: .5; transition: opacity .3s, transform .3s; }
+.dots button:hover::before { opacity: 1; }
+.dots [aria-current]::before { opacity: 1; transform: scale(1.5); }
+.i-pause, .is-playing .i-play { display: none; }
+.is-playing .i-pause { display: block; }
 
 /* ---------- Statistics ---------- */
 .stats-lead { grid-column: 1 / span 5; }
@@ -366,10 +390,10 @@ address { font-style: normal; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
   .site-header { view-transition-name: header; }
 
-  .hero-photo { animation: settle 2.4s var(--ease) both; }
-  .hero h1 span, .hero-side { animation: rise 1.1s var(--ease) .15s both; }
-  .hero h1 span + span { animation-delay: .27s; }
-  .hero-side { animation-delay: .45s; }
+  .slide.is-on img { animation: settle 2.4s var(--ease) both; }
+  .chapter.is-on :is(h1, h2) span, .chapter.is-on p { animation: rise 1s var(--ease) .3s both; }
+  .chapter.is-on :is(h1, h2) span + span { animation-delay: .4s; }
+  .chapter.is-on p { animation-delay: .52s; }
   @keyframes settle { from { transform: scale(1.05); } }
   @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
 
@@ -409,8 +433,9 @@ address { font-style: normal; }
   html:not(.js) :is(.header-row, .site-nav, .site-nav ul) { flex-wrap: wrap; height: auto; padding-block: .5rem; }
 
   .header-row { height: 5rem; }
-  .hero h1 { grid-column: 1 / -1; }
-  .hero-side { grid-column: 1 / span 8; }
+  .hero :is(h1, h2), .hero-actions, .hero-nav { grid-column: 1 / -1; grid-row: auto; }
+  .chapter { align-content: end; row-gap: 1.25rem; }
+  .chapter p { grid-column: 1 / span 8; }
   .side, .leaders, .commitments, .contact-main, .faq-list, .concerns { grid-column: 1 / -1; }
   .sticky { position: static; }
   .side { margin-bottom: 2.5rem; }
@@ -448,8 +473,9 @@ address { font-style: normal; }
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   body { font-size: 1rem; }
-  .hero h1 { font-size: min(9.2vw, 3.25rem); }
-  .hero-side { grid-column: 1 / -1; }
+  .hero :is(h1, h2) { font-size: min(9.2vw, 3.25rem); }
+  .chapter p { grid-column: 1 / -1; min-height: 3lh; }
+  .hero-text { row-gap: 1.25rem; }
   .hero::after { background: linear-gradient(#0f212ea3, #0f212e40 22%, #0f212e80 45%, #0f212ee6 72%, #0f212ef2); }
   .head > h2, .head > :not(h2), .page-head h1, .page-head .lead { grid-column: 1 / -1; }
   .stats-grid { gap: 2.25rem 1.25rem; }
