@@ -3,140 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Amana Fashion Group</title>
-  <meta name="description" content="Amana Fashion Group is a leading knitwear manufacturer in Narayanganj, Bangladesh, with 17+ years of experience.">
-  <meta name="theme-color" content="#00AEF0">
+  <title>About | Amana Fashion</title>
+  <meta name="description" content="Amana Fashion is a knitwear manufacturer in Narayanganj, Bangladesh, with 17+ years of experience. Meet the company, its sister concerns and its leadership.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About | Amana Fashion">
+  <meta property="og:description" content="Amana Fashion is a knitwear manufacturer in Narayanganj, Bangladesh, with 17+ years of experience. Meet the company, its sister concerns and its leadership.">
+  <meta property="og:image" content="https://amanafashion.net/images/floor-spreading.jpg">
+  <meta name="theme-color" content="#00107D">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <!-- 01 Navigation -->
+  <header class="site-header is-solid" id="top">
     <div class="wrap header-row">
-      <a class="logo" href="index.html"><img src="images/logo-dark.png" width="801" height="120" alt="Amana Fashion Group, home"></a>
-      <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show menu">
-      <label class="menu-button" for="menu" aria-hidden="true"><span></span></label>
-      <nav class="site-nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Amana Fashion Group, home">
+        <img class="logo-on-dark" src="images/logo-light.png" width="801" height="120" alt="">
+        <img class="logo-on-light" src="images/logo-dark.png" width="801" height="120" alt="">
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
         </ul>
-        <a class="btn" href="contact.html#message">Book an appointment</a>
+        <a class="btn" href="index.html#contact">Get in Touch</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="banner">
-      <div class="wrap"><h1>A leading knitwear manufacturer in the global apparel industry</h1><p class="lead">We specialise in premium knit garments with a commitment to quality, style and timely delivery.</p></div>
-    </section>
-
-    <section class="wrap section split">
-      <img src="images/factory-building.jpg" alt="The factory building seen from the street, painted coral, white and blue" width="900" height="1600" class="tall">
-      <div>
-        <h2>Craftsmanship, scale and care</h2>
-        <h3>Skilled production team</h3>
-        <p>We craft quality knitwear with precision and care. Our expert staff ensures every piece meets global standards, consistently.</p>
-        <h3>Legacy of excellence</h3>
-        <p>With years of knitwear expertise, we&rsquo;ve grown into a trusted name for quality, innovation and global partnerships.</p>
-        <h3>Global market impact</h3>
-        <p>Our knitwear exports drive growth, create jobs and support sustainable fashion in both local and global economies.</p>
+    <section class="page-head">
+      <div class="wrap head">
+        <h1>A leading knitwear manufacturer in the global apparel industry</h1>
+        <p>We specialise in premium knit garments, with a commitment to quality, style and timely delivery.</p>
       </div>
     </section>
 
-    <section class="stats-band" aria-label="Amana in numbers">
-      <dl class="wrap stats">
-        <div><dt>Years of experience</dt><dd>17+</dd></div>
-        <div><dt>Worldwide buyers</dt><dd>42+</dd></div>
-        <div><dt>Colleagues</dt><dd>14,000+</dd></div>
-        <div><dt>Operations</dt><dd>20+</dd></div>
+    <div class="banner"><img src="images/web/g-sewing-1600.webp" srcset="images/web/g-sewing-800.webp 800w, images/web/g-sewing-1600.webp 1600w" sizes="100vw" width="1600" height="720" fetchpriority="high" alt="Operators seated along a busy sewing line"></div>
+
+    <section class="story" aria-labelledby="story-h">
+      <div class="story-text">
+        <h2 id="story-h">From concept to creation</h2>
+        <p class="lead">We blend craftsmanship with innovation. Our skilled team makes sure each piece meets international standards in fashion and comfort.</p>
+        <p>We work with global brands to provide sustainable, stylish, high-quality knitwear.</p>
+        <dl class="points">
+          <div><dt>Skilled production team</dt><dd>We craft quality knitwear with precision and care. Our expert staff make sure every piece meets global standards, consistently.</dd></div>
+          <div><dt>Legacy of excellence</dt><dd>With years of knitwear expertise, we&rsquo;ve grown into a trusted name for quality, innovation and global partnerships.</dd></div>
+          <div><dt>Global market impact</dt><dd>Our knitwear exports drive growth, create jobs and support sustainable fashion in both local and global economies.</dd></div>
+        </dl>
+      </div>
+      <figure class="story-photo reveal-img"><img src="images/web/g-building-900.webp" srcset="images/web/g-building-500.webp 500w, images/web/g-building-900.webp 900w" sizes="(max-width: 900px) 100vw, 42vw" width="900" height="1600" loading="lazy" alt="The coral, white and blue Amana factory building seen from the street"></figure>
+    </section>
+
+    <section class="stats" aria-label="Amana in numbers">
+      <dl class="wrap stats-grid">
+        <div class="stat stat-lead"><dt>Community members</dt><dd><span data-count="14000">14,000</span>+</dd></div>
+        <div class="stat"><dt>Worldwide buyers</dt><dd><span data-count="42">42</span>+</dd></div>
+        <div class="stat"><dt>Organizational operations</dt><dd><span data-count="20">20</span>+</dd></div>
+        <div class="stat"><dt>Years of experience</dt><dd><span data-count="17">17</span>+</dd></div>
       </dl>
     </section>
 
-    <section class="wrap section intro" aria-labelledby="concerns-h">
-      <h2 id="concerns-h">Our sister concerns</h2>
-      <ul class="concerns">
-        <li>Amana Fashion Fair Pvt. Ltd</li>
-        <li>Amana Fashion Composite Mills Pvt. Ltd <span>Dyeing unit</span></li>
-        <li>Amana Fashion Stitch <span>Embroidery unit</span></li>
-        <li>Amana Fashion Knitting</li>
-        <li>Amana Fashion Printing</li>
-        <li>Amana Knit Fashion</li>
-        <li>N.M. Knit Fashion</li>
-        <li>N M Fashion</li>
-      </ul>
-    </section>
-
-    <section class="care" id="safety" aria-labelledby="safety-h">
+    <section class="section off" id="concerns" aria-labelledby="concerns-h">
       <div class="wrap">
-        <h2 id="safety-h">Protecting people, preserving life</h2>
-        <ul class="safety">
-          <li><img src="images/fire-drill-1.jpg" alt="Workers in yellow vests practising with a fire during a safety drill" width="380" height="250" loading="lazy"><p>Workers take part in fire safety training to keep the workplace responsive.</p></li>
-          <li><img src="images/fire-drill-3.jpg" alt="A worker using an extinguisher on a smoking drum" width="380" height="250" loading="lazy"><p>Hands-on practice with extinguishers.</p></li>
-          <li><img src="images/fire-drill-2.jpg" alt="A group watching an extinguisher put out a fire" width="380" height="250" loading="lazy"><p>Regular fire drills and emergency response sessions.</p></li>
-          <li><img src="images/medical-1.jpg" alt="First aid volunteers listening to a training session" width="380" height="250" loading="lazy"><p>Medical training for handling workplace emergencies.</p></li>
-          <li><img src="images/medical-2.jpg" alt="Staff practising first aid on the floor" width="380" height="250" loading="lazy"><p>First aid training for all staff.</p></li>
-          <li><img src="images/medical-3.jpg" alt="A doctor talking to seated workers" width="380" height="250" loading="lazy"><p>Access to on-site medical services.</p></li>
+        <div class="head">
+          <h2 id="concerns-h">Our sister concerns</h2>
+          <p>The companies that make up Amana Fashion Group.</p>
+        </div>
+        <ul class="concerns">
+          <li>Amana Fashion Fair Pvt. Ltd</li>
+          <li>Amana Fashion Composite Mills Pvt. Ltd <span>Dyeing unit</span></li>
+          <li>Amana Fashion Stitch <span>Embroidery unit</span></li>
+          <li>Amana Fashion Knitting</li>
+          <li>Amana Fashion Printing</li>
+          <li>Amana Knit Fashion</li>
+          <li>N.M. Knit Fashion</li>
+          <li>N M Fashion</li>
         </ul>
       </div>
     </section>
 
-    <section class="wrap section" aria-labelledby="people-h">
-      <h2 id="people-h">The people who lead Amana</h2>
-      <ul class="people">
-        <li>
-          <img src="images/nazrul-islam.jpg" alt="Portrait of Md. Nazrul Islam" width="640" height="800" loading="lazy">
-          <h3>Md. Nazrul Islam</h3>
-          <p>Chairman<br><a href="mailto:nazrul@afg-bd.com">nazrul@afg-bd.com</a></p>
-        </li>
-        <li>
-          <img src="images/nabil-ahamed-shakib.jpg" alt="Portrait of Md. Nabil Ahamed Shakib" width="640" height="800" loading="lazy">
-          <h3>Md. Nabil Ahamed Shakib</h3>
-          <p>Managing Director<br><a href="mailto:sakib@afg-bd.com">sakib@afg-bd.com</a></p>
-        </li>
-        <li>
-          <img src="images/rakib.jpg" alt="Portrait of Md. Rakib" width="640" height="800" loading="lazy">
-          <h3>Md. Rakib</h3>
-          <p>Managing Director<br><a href="mailto:rakib@afg-bd.com">rakib@afg-bd.com</a></p>
-        </li>
-      </ul>
+    <section class="section" id="fire-safety" aria-labelledby="fire-h">
+      <div class="wrap">
+        <div class="head"><h2 id="fire-h">Fire safety, practised for real</h2><p>Well-trained workers mean better safety, so our teams learn with live fires and real extinguishers.</p></div>
+        <ul class="trio">
+          <li><img src="images/web/drill-1-760.webp" srcset="images/web/drill-1-380.webp 380w, images/web/drill-1-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="Workers in yellow vests practising with a fire in a steel drum"><p>Workers take part in fire safety training, to keep the workplace secure and ready to respond.</p></li>
+          <li><img src="images/web/drill-3-760.webp" srcset="images/web/drill-3-380.webp 380w, images/web/drill-3-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="A worker using an extinguisher on a smoking drum"><p>Hands-on extinguisher practice builds a safer production environment.</p></li>
+          <li><img src="images/web/drill-2-760.webp" srcset="images/web/drill-2-380.webp 380w, images/web/drill-2-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="A group watching an extinguisher put out a fire"><p>Staff go through regular fire drills and emergency response sessions.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="banner"><img src="images/web/g-stairs-1600.webp" srcset="images/web/g-stairs-800.webp 800w, images/web/g-stairs-1600.webp 1600w" sizes="100vw" width="1600" height="720" loading="lazy" alt="Fire-fighting equipment mounted on the wall beside a factory stairwell"></div>
+
+    <section class="section" id="medical" aria-labelledby="med-h">
+      <div class="wrap">
+        <div class="head"><h2 id="med-h">Medical care on site</h2><p>First aid training and medical services are part of working at Amana.</p></div>
+        <ul class="trio">
+          <li><img src="images/web/medical-1-760.webp" srcset="images/web/medical-1-380.webp 380w, images/web/medical-1-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="First aid volunteers in marked vests listening to a training session"><p>Workers receive essential medical training, so they can handle workplace emergencies with confidence.</p></li>
+          <li><img src="images/web/medical-2-760.webp" srcset="images/web/medical-2-380.webp 380w, images/web/medical-2-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="479" loading="lazy" alt="Staff practising first aid on the floor"><p>Medical awareness sessions and first aid training are open to all staff.</p></li>
+          <li><img src="images/web/medical-3-760.webp" srcset="images/web/medical-3-380.webp 380w, images/web/medical-3-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="A doctor in a white coat talking to seated workers"><p>On-site medical services support a healthier workforce.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section off" id="leadership" aria-labelledby="lead-h">
+      <div class="wrap leaders-grid">
+        <h2 id="lead-h">The people who lead Amana</h2>
+        <ul class="leaders">
+          <li>
+            <div class="portrait"><img src="images/web/nazrul-640.webp" width="640" height="800" loading="lazy" alt="Portrait of Md. Nazrul Islam"></div>
+            <h3>Md. Nazrul Islam</h3><p>Chairman</p><a href="mailto:nazrul@afg-bd.com">nazrul@afg-bd.com</a>
+          </li>
+          <li>
+            <div class="portrait"><img src="images/web/nabil-413.webp" width="413" height="516" loading="lazy" alt="Portrait of Md. Nabil Ahamed Shakib"></div>
+            <h3>Md. Nabil Ahamed Shakib</h3><p>Managing Director</p><a href="mailto:sakib@afg-bd.com">sakib@afg-bd.com</a>
+          </li>
+          <li>
+            <div class="portrait"><img src="images/web/rakib-640.webp" width="640" height="800" loading="lazy" alt="Portrait of Md. Rakib"></div>
+            <h3>Md. Rakib</h3><p>Managing Director</p><a href="mailto:rakib@afg-bd.com">rakib@afg-bd.com</a>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="closing">
       <div class="wrap">
         <h2>Craft your knitwear collection with us</h2>
-        <a class="btn btn-navy" href="contact.html#message">Book an appointment</a>
+        <a class="btn btn-navy" href="index.html#contact">Start an Inquiry</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- 13 Footer -->
+  <footer class="site-footer dark">
     <div class="wrap footer-grid">
-      <div>
+      <div class="footer-brand">
         <img src="images/logo-light.png" width="801" height="120" alt="Amana Fashion Group" loading="lazy">
-        <p class="footer-line">Made to wear, made by Amana</p>
+        <p>100% export-oriented knit garments manufacturer, exporter and composite unit. Made to wear, made by Amana.</p>
       </div>
       <nav aria-label="Footer">
+        <h2>Explore</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Manufacturing capabilities">
+        <h2>Capabilities</h2>
+        <ul>
+          <li><a href="services.html#knitting">Knitting</a></li>
+          <li><a href="services.html#dyeing">Dyeing</a></li>
+          <li><a href="services.html#cutting">Cutting</a></li>
+          <li><a href="services.html#printing">Printing</a></li>
+          <li><a href="services.html#sewing">Sewing</a></li>
+          <li><a href="services.html#finishing">Finishing</a></li>
         </ul>
       </nav>
       <address>
-        West Masdair, Fatulla,<br>Narayanganj, Bangladesh<br>
-        <a href="tel:+8801713000171">+880 1713 000171</a><br>
-        <a href="tel:+8801778839186">+880 1778 839186</a><br>
-        <a href="mailto:sakib@afg-bd.com">sakib@afg-bd.com</a>
+        <h2>Contact</h2>
+        <p>West Masdair, Fatulla,<br>Narayanganj, Bangladesh</p>
+        <p><a href="tel:+8801713000171">+880 1713 000171</a><br><a href="tel:+8801778839186">+880 1778 839186</a><br><a href="mailto:sakib@afg-bd.com">sakib@afg-bd.com</a></p>
       </address>
     </div>
     <div class="wrap footer-end">
@@ -144,5 +182,6 @@
       <a href="https://www.facebook.com/AmanaGroup.net">Facebook</a>
     </div>
   </footer>
+
 </body>
 </html>
