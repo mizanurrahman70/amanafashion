@@ -61,10 +61,15 @@
 
     <!-- 02 Hero -->
     <section class="hero">
+      <div class="hero-slides">
       <picture>
-        <source media="(max-width: 700px)" srcset="images/web/hero-m-800.webp">
-        <img class="hero-photo" src="images/web/hero-1600.webp" srcset="images/web/hero-1000.webp 1000w, images/web/hero-1600.webp 1600w" sizes="100vw" width="1600" height="720" fetchpriority="high" alt="Long cutting tables stacked with white knit fabric on the Amana factory floor, with the team working down both sides">
+        <source media="(max-width: 700px)" srcset="images/web/hero-m-1080.webp">
+        <img class="hero-photo is-on" src="images/web/hero-1000.webp" srcset="images/web/hero-1000.webp 1000w, images/web/hero-1920.webp 1920w" sizes="100vw" width="1920" height="864" fetchpriority="high" alt="Long cutting tables stacked with white knit fabric on the Amana factory floor, with the team working down both sides">
       </picture>
+        <!-- Loaded by main.js after the page is ready; skipped for reduced motion -->
+        <img class="hero-photo" data-srcset="images/web/g-cutting-960.webp 960w, images/web/g-cutting-1920.webp 1920w" sizes="100vw" alt="">
+        <img class="hero-photo" data-srcset="images/web/g-sewing-960.webp 960w, images/web/g-sewing-1920.webp 1920w" sizes="100vw" alt="">
+      </div>
       <div class="wrap hero-text">
         <h1><span>Crafting Excellence.</span> <span>Delivering Quality.</span></h1>
         <div class="hero-foot">
@@ -74,6 +79,7 @@
             <a class="btn btn-ghost" href="#contact">Contact Our Team</a>
           </div>
         </div>
+        <button class="hero-pause" type="button" hidden>Pause slideshow</button>
       </div>
     </section>
 
@@ -90,7 +96,7 @@
     <!-- 04 About -->
     <section class="about" id="about" aria-labelledby="about-h">
       <figure class="about-photo reveal-img">
-        <img src="images/web/about-960.webp" srcset="images/web/about-600.webp 600w, images/web/about-960.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" width="960" height="596" loading="lazy" alt="A smiling Amana cutter marking a paper pattern on a deep stack of knit fabric">
+        <img src="images/web/about-1200.webp" srcset="images/web/about-700.webp 700w, images/web/about-1200.webp 1200w, images/web/about-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1192" loading="lazy" alt="A smiling Amana cutter marking a paper pattern on a deep stack of knit fabric">
       </figure>
       <div class="about-text">
         <h2 id="about-h">17 years of weaving dreams into reality</h2>
@@ -110,32 +116,32 @@
         </div>
         <ol class="units">
           <li class="unit">
-            <div class="unit-photo"><img src="images/web/knitting-900.webp" srcset="images/web/knitting-560.webp 560w, images/web/knitting-900.webp 900w" sizes="(max-width: 700px) 100vw, 62vw" width="900" height="502" loading="lazy" alt="Bundles of white knit fabric on a long table"></div>
+            <div class="unit-photo"><img src="images/web/knitting-1200.webp" srcset="images/web/knitting-700.webp 700w, images/web/knitting-1200.webp 1200w, images/web/knitting-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 62vw" width="1920" height="1072" loading="lazy" alt="Bundles of white knit fabric on a long table"></div>
             <h3>Knitting Unit</h3>
             <p>Circular and flat knitting machines produce consistent, durable, soft fabric from the first stitch.</p>
           </li>
           <li class="unit unit-s">
-            <div class="unit-photo"><img src="images/web/dyeing-760.webp" srcset="images/web/dyeing-380.webp 380w, images/web/dyeing-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="Four colleagues sorting grey knit fabric around a green table"></div>
+            <div class="unit-photo"><img src="images/web/dyeing-960.webp" srcset="images/web/dyeing-480.webp 480w, images/web/dyeing-960.webp 960w, images/web/dyeing-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 31vw" width="1920" height="1263" loading="lazy" alt="Four colleagues sorting grey knit fabric around a green table"></div>
             <h3>Dyeing Unit</h3>
             <p>Eco-friendly dyeing for rich, uniform colour with minimal environmental impact.</p>
           </li>
           <li class="unit">
-            <div class="unit-photo"><img src="images/web/cutting-1200.webp" srcset="images/web/cutting-700.webp 700w, images/web/cutting-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 62vw" width="1200" height="675" loading="lazy" alt="A gloved hand guiding layered fabric past a straight-knife cutting blade"></div>
+            <div class="unit-photo"><img src="images/web/cutting-1200.webp" srcset="images/web/cutting-700.webp 700w, images/web/cutting-1200.webp 1200w, images/web/cutting-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 62vw" width="1920" height="1080" loading="lazy" alt="A gloved hand guiding layered fabric past a straight-knife cutting blade"></div>
             <h3>Cutting Unit</h3>
             <p>Automatic and manual cutting with skilled operators, for accurate panels and little waste.</p>
           </li>
           <li class="unit unit-s">
-            <div class="unit-photo"><img src="images/web/printing-760.webp" srcset="images/web/printing-380.webp 380w, images/web/printing-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="A wide-format flatbed machine working on dark fabric"></div>
+            <div class="unit-photo"><img src="images/web/printing-960.webp" srcset="images/web/printing-480.webp 480w, images/web/printing-960.webp 960w, images/web/printing-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 31vw" width="1920" height="1263" loading="lazy" alt="A wide-format flatbed machine working on dark fabric"></div>
             <h3>Printing Unit</h3>
             <p>Screen, heat transfer and digital printing, made to stay vibrant and last.</p>
           </li>
           <li class="unit">
-            <div class="unit-photo"><img src="images/web/sewing-1200.webp" srcset="images/web/sewing-700.webp 700w, images/web/sewing-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 62vw" width="1200" height="675" loading="lazy" alt="Operators at work on a sewing line beside large cones of white thread"></div>
+            <div class="unit-photo"><img src="images/web/sewing-1200.webp" srcset="images/web/sewing-700.webp 700w, images/web/sewing-1200.webp 1200w, images/web/sewing-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 62vw" width="1920" height="1080" loading="lazy" alt="Operators at work on a sewing line beside large cones of white thread"></div>
             <h3>Sewing Unit</h3>
             <p>Skilled operators on modern sewing lines, for consistent stitching and strong seams.</p>
           </li>
           <li class="unit unit-s">
-            <div class="unit-photo"><img src="images/web/finishing-760.webp" srcset="images/web/finishing-380.webp 380w, images/web/finishing-760.webp 760w" sizes="(max-width: 700px) 100vw, 31vw" width="760" height="500" loading="lazy" alt="Finishing staff sorting tall stacks of grey garments"></div>
+            <div class="unit-photo"><img src="images/web/finishing-960.webp" srcset="images/web/finishing-480.webp 480w, images/web/finishing-960.webp 960w, images/web/finishing-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 31vw" width="1920" height="1263" loading="lazy" alt="Finishing staff sorting tall stacks of grey garments"></div>
             <h3>Finishing Unit</h3>
             <p>Trimming, pressing, tagging and packing. Every garment leaves ready for delivery.</p>
           </li>
@@ -151,12 +157,12 @@
           <p>Seasonal, trend-based and fully custom collections for men, women and children, made from your tech packs.</p>
         </div>
         <ul class="products">
-          <li><div class="product-photo"><img src="images/web/tshirts-480.webp" width="480" height="720" loading="lazy" alt="Folded T-shirts in many colours on shelves"></div><h3>T-Shirts</h3></li>
-          <li><div class="product-photo"><img src="images/web/polos-640.webp" width="640" height="960" loading="lazy" alt="Polo shirts in soft colours on hangers"></div><h3>Polo Shirts</h3></li>
-          <li><div class="product-photo"><img src="images/web/hoodies-480.webp" width="480" height="720" loading="lazy" alt="Hoodies in green and sand tones on a rail"></div><h3>Hoodies</h3></li>
-          <li><div class="product-photo"><img src="images/web/jeans-480.webp" width="480" height="720" loading="lazy" alt="A stack of folded dark blue jeans"></div><h3>Jeans</h3></li>
-          <li class="wide"><div class="product-photo"><img src="images/web/sweatshirts-1200.webp" srcset="images/web/sweatshirts-700.webp 700w, images/web/sweatshirts-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="600" loading="lazy" alt="A rail of tops in a full spectrum of colours above folded stacks"></div><h3>Sweatshirts</h3></li>
-          <li class="wide"><div class="product-photo product-cutout"><img src="images/web/knitwear-894.webp" srcset="images/web/knitwear-560.webp 560w, images/web/knitwear-894.webp 894w" sizes="(max-width: 900px) 100vw, 48vw" width="894" height="696" loading="lazy" alt="A mustard yellow knitted cardigan with bobble details"></div><h3>Other Knitwear <span>Cardigans, leggings, tank tops and crop tops</span></h3></li>
+          <li><div class="product-photo"><img src="images/web/tshirts-960.webp" srcset="images/web/tshirts-480.webp 480w, images/web/tshirts-960.webp 960w, images/web/tshirts-1536.webp 1536w" sizes="(max-width: 1000px) 50vw, 25vw" width="1536" height="1920" loading="lazy" alt="Folded T-shirts in many colours on shelves"></div><h3>T-Shirts</h3></li>
+          <li><div class="product-photo"><img src="images/web/polos-960.webp" srcset="images/web/polos-480.webp 480w, images/web/polos-960.webp 960w, images/web/polos-1536.webp 1536w" sizes="(max-width: 1000px) 50vw, 25vw" width="1536" height="1920" loading="lazy" alt="Polo shirts in soft colours on hangers"></div><h3>Polo Shirts</h3></li>
+          <li><div class="product-photo"><img src="images/web/hoodies-960.webp" srcset="images/web/hoodies-480.webp 480w, images/web/hoodies-960.webp 960w, images/web/hoodies-1536.webp 1536w" sizes="(max-width: 1000px) 50vw, 25vw" width="1536" height="1920" loading="lazy" alt="Hoodies in green and sand tones on a rail"></div><h3>Hoodies</h3></li>
+          <li><div class="product-photo"><img src="images/web/jeans-960.webp" srcset="images/web/jeans-480.webp 480w, images/web/jeans-960.webp 960w, images/web/jeans-1536.webp 1536w" sizes="(max-width: 1000px) 50vw, 25vw" width="1536" height="1919" loading="lazy" alt="Rolled denim jeans in several shades of blue"></div><h3>Jeans</h3></li>
+          <li class="wide"><div class="product-photo"><img src="images/web/sweatshirts-1200.webp" srcset="images/web/sweatshirts-700.webp 700w, images/web/sweatshirts-1200.webp 1200w, images/web/sweatshirts-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 48vw" width="1920" height="960" loading="lazy" alt="A rail of tops in a full spectrum of colours above folded stacks"></div><h3>Sweatshirts</h3></li>
+          <li class="wide"><div class="product-photo product-cutout"><img src="images/web/knitwear-1200.webp" srcset="images/web/knitwear-700.webp 700w, images/web/knitwear-1200.webp 1200w, images/web/knitwear-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 48vw" width="1920" height="1494" loading="lazy" alt="A mustard yellow knitted cardigan with bobble details"></div><h3>Other Knitwear <span>Cardigans, leggings, tank tops and crop tops</span></h3></li>
         </ul>
       </div>
     </section>
@@ -169,11 +175,11 @@
           <p>Eco-friendly practices and sustainable materials, for the people who wear our knitwear and the people who make it. <a class="link" href="about.html#fire-safety">See our safety training</a></p>
         </div>
         <ul class="commitments">
-          <li><h3>Worker Welfare</h3><p>Our workers have access to on-site medical services, first aid training and regular medical awareness sessions.</p><img src="images/web/welfare-560.webp" width="560" height="368" loading="lazy" alt="A doctor in a white coat talking to seated workers"></li>
-          <li><h3>Workplace Safety</h3><p>Staff take part in regular fire drills and emergency response sessions, with hands-on extinguisher practice.</p><img src="images/web/safety-560.webp" width="560" height="368" loading="lazy" alt="Workers in yellow vests putting out a practice fire"></li>
-          <li><h3>Environmental Responsibility</h3><p>Our dyeing unit uses eco-friendly technology to keep its environmental impact low.</p><img src="images/web/environment-560.webp" width="560" height="373" loading="lazy" alt="Trees in front of the Amana factory building"></li>
-          <li><h3>Sustainable Manufacturing</h3><p>Efficient layer planning and accurate cutting keep fabric wastage to a minimum.</p><img src="images/web/waste-560.webp" width="560" height="373" loading="lazy" alt="An operator steering a cutter through a deep stack of fabric"></li>
-          <li><h3>Quality Assurance</h3><p>Every piece is quality-checked, then packed to meet global export requirements.</p><img src="images/web/quality-560.webp" width="560" height="373" loading="lazy" alt="A worker checking cut fabric panels by hand"></li>
+          <li><h3>Worker Welfare</h3><p>Our workers have access to on-site medical services, first aid training and regular medical awareness sessions.</p><img src="images/web/welfare-600.webp" srcset="images/web/welfare-600.webp 600w, images/web/welfare-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 280px" width="1920" height="1280" loading="lazy" alt="A doctor in a white coat talking to seated workers"></li>
+          <li><h3>Workplace Safety</h3><p>Staff take part in regular fire drills and emergency response sessions, with hands-on extinguisher practice.</p><img src="images/web/safety-600.webp" srcset="images/web/safety-600.webp 600w, images/web/safety-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 280px" width="1920" height="1280" loading="lazy" alt="Workers in yellow vests putting out a practice fire"></li>
+          <li><h3>Environmental Responsibility</h3><p>Our dyeing unit uses eco-friendly technology to keep its environmental impact low.</p><img src="images/web/environment-600.webp" srcset="images/web/environment-600.webp 600w, images/web/environment-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 280px" width="1920" height="1280" loading="lazy" alt="Trees in front of the Amana factory building"></li>
+          <li><h3>Sustainable Manufacturing</h3><p>Efficient layer planning and accurate cutting keep fabric wastage to a minimum.</p><img src="images/web/waste-600.webp" srcset="images/web/waste-600.webp 600w, images/web/waste-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 280px" width="1920" height="1280" loading="lazy" alt="An operator steering a cutter through a deep stack of fabric"></li>
+          <li><h3>Quality Assurance</h3><p>Every piece is quality-checked, then packed to meet global export requirements.</p><img src="images/web/quality-600.webp" srcset="images/web/quality-600.webp 600w, images/web/quality-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 280px" width="1920" height="1280" loading="lazy" alt="A worker checking cut fabric panels by hand"></li>
         </ul>
       </div>
     </section>
@@ -184,15 +190,15 @@
         <h2 id="lead-h">The people who lead Amana</h2>
         <ul class="leaders">
           <li>
-            <div class="portrait"><img src="images/web/nazrul-640.webp" width="640" height="800" loading="lazy" alt="Portrait of Md. Nazrul Islam"></div>
+            <div class="portrait"><img src="images/web/nazrul-960.webp" srcset="images/web/nazrul-480.webp 480w, images/web/nazrul-960.webp 960w, images/web/nazrul-1536.webp 1536w" sizes="(max-width: 700px) 100vw, 25vw" width="1536" height="1920" loading="lazy" alt="Portrait of Md. Nazrul Islam"></div>
             <h3>Md. Nazrul Islam</h3><p>Chairman</p><a href="mailto:nazrul@afg-bd.com">nazrul@afg-bd.com</a>
           </li>
           <li>
-            <div class="portrait"><img src="images/web/nabil-413.webp" width="413" height="516" loading="lazy" alt="Portrait of Md. Nabil Ahamed Shakib"></div>
+            <div class="portrait"><img src="images/web/nabil-960.webp" srcset="images/web/nabil-480.webp 480w, images/web/nabil-960.webp 960w, images/web/nabil-1536.webp 1536w" sizes="(max-width: 700px) 100vw, 25vw" width="1536" height="1919" loading="lazy" alt="Portrait of Md. Nabil Ahamed Shakib"></div>
             <h3>Md. Nabil Ahamed Shakib</h3><p>Managing Director</p><a href="mailto:sakib@afg-bd.com">sakib@afg-bd.com</a>
           </li>
           <li>
-            <div class="portrait"><img src="images/web/rakib-640.webp" width="640" height="800" loading="lazy" alt="Portrait of Md. Rakib"></div>
+            <div class="portrait"><img src="images/web/rakib-960.webp" srcset="images/web/rakib-480.webp 480w, images/web/rakib-960.webp 960w, images/web/rakib-1536.webp 1536w" sizes="(max-width: 700px) 100vw, 25vw" width="1536" height="1920" loading="lazy" alt="Portrait of Md. Rakib"></div>
             <h3>Md. Rakib</h3><p>Managing Director</p><a href="mailto:rakib@afg-bd.com">rakib@afg-bd.com</a>
           </li>
         </ul>
@@ -208,12 +214,12 @@
         </div>
       </div>
       <ul class="mosaic">
-        <li class="tall"><a href="images/web/g-building-900.webp"><img src="images/web/g-building-500.webp" srcset="images/web/g-building-500.webp 500w, images/web/g-building-900.webp 900w" sizes="(max-width: 700px) 50vw, 25vw" width="900" height="1600" loading="lazy" alt="The coral, white and blue factory building seen from the street"><span>Factory building</span></a></li>
-        <li class="wide"><a href="images/web/g-showroom-1600.webp"><img src="images/web/g-showroom-800.webp" srcset="images/web/g-showroom-800.webp 800w, images/web/g-showroom-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="720" loading="lazy" alt="Meeting table surrounded by rails of finished garment samples"><span>Finished samples in the showroom</span></a></li>
-        <li class="tall"><a href="images/web/g-cutter-720.webp"><img src="images/web/g-cutter-500.webp" srcset="images/web/g-cutter-500.webp 500w, images/web/g-cutter-720.webp 720w" sizes="(max-width: 700px) 50vw, 25vw" width="720" height="1600" loading="lazy" alt="An operator leaning over a straight-knife cutter"><span>Straight-knife cutting</span></a></li>
-        <li class="wide"><a href="images/web/g-sewing-1600.webp"><img src="images/web/g-sewing-800.webp" srcset="images/web/g-sewing-800.webp 800w, images/web/g-sewing-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="720" loading="lazy" alt="Operators seated along a busy sewing line"><span>Sewing line</span></a></li>
-        <li class="wide"><a href="images/web/g-sorting-1600.webp"><img src="images/web/g-sorting-800.webp" srcset="images/web/g-sorting-800.webp 800w, images/web/g-sorting-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="720" loading="lazy" alt="Workers sorting high piles of cut fabric panels"><span>Sorting cut panels</span></a></li>
-        <li class="wide"><a href="images/web/g-prayer-1600.webp"><img src="images/web/g-prayer-800.webp" srcset="images/web/g-prayer-800.webp 800w, images/web/g-prayer-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="720" loading="lazy" alt="A clean, carpeted prayer room with clocks on the wall"><span>Prayer room</span></a></li>
+        <li class="tall"><a href="images/web/g-building-1080.webp"><img src="images/web/g-building-540.webp" srcset="images/web/g-building-540.webp 540w, images/web/g-building-1080.webp 1080w" sizes="(max-width: 700px) 50vw, 25vw" width="1080" height="1920" loading="lazy" alt="The coral, white and blue factory building seen from the street"><span>Factory building</span></a></li>
+        <li class="wide"><a href="images/web/g-showroom-1920.webp"><img src="images/web/g-showroom-960.webp" srcset="images/web/g-showroom-960.webp 960w, images/web/g-showroom-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="864" loading="lazy" alt="Meeting table surrounded by rails of finished garment samples"><span>Finished samples in the showroom</span></a></li>
+        <li class="tall"><a href="images/web/g-cutter-1080.webp"><img src="images/web/g-cutter-540.webp" srcset="images/web/g-cutter-540.webp 540w, images/web/g-cutter-1080.webp 1080w" sizes="(max-width: 700px) 50vw, 25vw" width="1080" height="2400" loading="lazy" alt="An operator leaning over a straight-knife cutter"><span>Straight-knife cutting</span></a></li>
+        <li class="wide"><a href="images/web/g-sewing-1920.webp"><img src="images/web/g-sewing-960.webp" srcset="images/web/g-sewing-960.webp 960w, images/web/g-sewing-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="864" loading="lazy" alt="Operators seated along a busy sewing line"><span>Sewing line</span></a></li>
+        <li class="wide"><a href="images/web/g-sorting-1920.webp"><img src="images/web/g-sorting-960.webp" srcset="images/web/g-sorting-960.webp 960w, images/web/g-sorting-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="864" loading="lazy" alt="Workers sorting high piles of cut fabric panels"><span>Sorting cut panels</span></a></li>
+        <li class="wide"><a href="images/web/g-prayer-1920.webp"><img src="images/web/g-prayer-960.webp" srcset="images/web/g-prayer-960.webp 960w, images/web/g-prayer-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="864" loading="lazy" alt="A clean, carpeted prayer room with clocks on the wall"><span>Prayer room</span></a></li>
       </ul>
     </section>
 
@@ -225,10 +231,10 @@
           <li><img src="images/web/cert-oeko-tex.webp" width="600" height="369" loading="lazy" alt=""><span>Oeko-Tex Standard 100</span></li>
           <li><img src="images/cert-bsci.jpg" width="440" height="582" loading="lazy" alt=""><span>BSCI</span></li>
           <li><img src="images/cert-iso-9001.jpg" width="286" height="102" loading="lazy" alt=""><span>ISO 9001</span></li>
-          <li><img src="images/cert-accord.jpg" width="440" height="158" loading="lazy" alt=""><span>Accord on Fire and Building Safety in Bangladesh</span></li>
+          <li><img src="images/web/cert-accord.webp" width="800" height="289" loading="lazy" alt=""><span>Accord on Fire and Building Safety in Bangladesh</span></li>
           <li><img src="images/cert-bkmea.jpg" width="400" height="368" loading="lazy" alt=""><span>BKMEA</span></li>
-          <li><img src="images/cert-dife.jpg" width="291" height="293" loading="lazy" alt=""><span>DIFE</span></li>
-          <li><img src="images/cert-bci.jpg" width="440" height="446" loading="lazy" alt=""><span>Bangladesh Chamber of Industries</span></li>
+          <li><img src="images/web/cert-dife.webp" width="452" height="452" loading="lazy" alt=""><span>DIFE</span></li>
+          <li><img src="images/web/cert-bci.webp" width="788" height="800" loading="lazy" alt=""><span>Bangladesh Chamber of Industries</span></li>
         </ul>
       </div>
     </section>

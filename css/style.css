@@ -50,12 +50,12 @@ address { font-style: normal; }
 .btn {
   display: inline-block; padding: 1rem 1.6rem; border: 1px solid var(--cyan); border-radius: 0;
   font: 600 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer;
-  color: var(--navy); background: var(--cyan); transition: background .25s, color .25s, border-color .25s;
+  color: var(--navy); background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 0 no-repeat var(--cyan); transition: background-size .35s var(--ease), color .25s, border-color .25s;
 }
-.btn:hover { background: var(--orange); border-color: var(--orange); }
+.btn:hover { background-size: 100% 100%; border-color: var(--orange); }
 .btn:disabled { opacity: .6; cursor: wait; }
-.btn-ghost { color: #fff; background: transparent; border-color: #ffffffb3; }
-.btn-ghost:hover { color: var(--navy); background: #fff; border-color: #fff; }
+.btn-ghost { color: #fff; background-color: transparent; background-image: linear-gradient(#fff, #fff); border-color: #ffffffb3; }
+.btn-ghost:hover { color: var(--navy); border-color: #fff; }
 .link {
   display: inline-block; padding-block: .5rem; font-weight: 600; color: var(--navy); text-decoration: none;
   background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 2px no-repeat; transition: background-size .45s var(--ease);
@@ -80,10 +80,13 @@ address { font-style: normal; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: max(38rem, 100svh); overflow: hidden; background: #060b33; color: #fff; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity 1.6s; }
+.hero-photo.is-on { opacity: 1; }
+.hero-slides { position: absolute; inset: 0; }
+.hero-pause { position: absolute; right: var(--gutter); bottom: .75rem; min-height: 1.75rem; padding: 0; border: 0; background: none; color: #fff; font: 500 .875rem/1 var(--body); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
 /* Scrim: the lower half of the photo is white cloth, so the text needs it */
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#060b3399 0, #060b3326 26%, #060b3366 48%, #060b33e0 78%, #060b33f2); }
-.hero-text { position: relative; z-index: 1; width: 100%; padding-block: 9rem clamp(2.5rem, 5vw, 4.5rem); }
+.hero-text { position: relative; z-index: 1; width: 100%; padding-block: 9rem clamp(3.75rem, 5vw, 4.5rem); }
 .hero h1 { color: #fff; font-size: clamp(2.6rem, 7.6vw, 8rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
 .hero h1 span { display: block; }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(1.75rem, 3vw, 3rem); }
@@ -272,8 +275,8 @@ address { font-style: normal; }
 .closing { background: var(--cyan); }
 .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(3.5rem, 7vw, 7rem); }
 .closing h2 { max-width: 12em; }
-.btn-navy { color: #fff; background: var(--navy); border-color: var(--navy); }
-.btn-navy:hover { color: var(--navy); background: #fff; border-color: #fff; }
+.btn-navy { color: #fff; background-color: var(--navy); background-image: linear-gradient(#fff, #fff); border-color: var(--navy); }
+.btn-navy:hover { color: var(--navy); border-color: #fff; }
 
 /* ---------- Footer ---------- */
 .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr; gap: 3rem var(--gap); padding-block: clamp(4rem, 7vw, 7rem); }
@@ -286,20 +289,49 @@ address { font-style: normal; }
 .site-footer address p + p { margin-top: 1rem; }
 .footer-end { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; font-size: .9375rem; box-shadow: inset 0 1px #ffffff38; }
 
-/* ---------- Motion ---------- */
-.reveal { opacity: 0; transform: translateY(1.75rem); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-.reveal.reveal-img { opacity: 1; transform: none; }
-.reveal-img img { transition: clip-path 1.2s var(--ease), transform 1.6s var(--ease); }
-.reveal.reveal-img:not(.is-in) img { clip-path: inset(0 100% 0 0); transform: scale(1.08); }
-.stats-grid.reveal { opacity: 1; transform: none; }
+/* ---------- Motion ----------
+   Everything here is off for visitors who ask for reduced motion. */
+.stitch { position: absolute; inset: auto 0 -2px; height: 3px; pointer-events: none; clip-path: inset(0 calc(100% - var(--sewn, 0) * 100%) 0 0); background: repeating-linear-gradient(90deg, var(--orange) 0 16px, #0000 16px 24px); }
+.menu-open .stitch { opacity: 0; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-photo { animation: settle 2.4s var(--ease) both; }
-  .hero h1 span, .hero-foot { animation: rise 1s var(--ease) .15s both; }
-  .hero h1 span + span { animation-delay: .27s; }
-  .hero-foot { animation-delay: .42s; }
-  @keyframes settle { from { transform: scale(1.07); } }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+  .site-header { view-transition-name: header; }
+
+  /* Hero: slow push-in on the visible slide, headline rises out of its own line */
+  .hero-photo.is-on { animation: push 9s linear both; }
+  .hero.is-paused .hero-photo { animation-play-state: paused; }
+  .hero h1 span { clip-path: inset(0 -5% -20% -5%); animation: line 1.1s var(--ease) .15s both; }
+  .hero h1 span + span { animation-delay: .32s; }
+  .hero-foot { animation: rise 1s var(--ease) .6s both; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.09); } }
+  @keyframes line { from { opacity: 0; transform: translateY(70%); clip-path: inset(0 -5% 90% -5%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
+
+  /* Blocks rise in; siblings follow each other through --wait */
+  .reveal { opacity: 0; transform: translateY(2.5rem); transition: opacity .9s var(--ease) var(--wait, 0s), transform .9s var(--ease) var(--wait, 0s); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .reveal:is(.reveal-img, .banner, .stats-grid, .story-photo) { opacity: 1; transform: none; }
+
+  /* Photos unroll like cloth */
+  .reveal :is(.unit-photo, .product-photo, .portrait), .trio .reveal img, .commitments .reveal img, .reveal:is(.banner, .reveal-img) img {
+    clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease) calc(var(--wait, 0s) + .1s), transform 1.1s var(--ease);
+  }
+  .reveal:is(.reveal-img, .banner) img { clip-path: inset(0 100% 0 0); }
+  .reveal.is-in :is(.unit-photo, .product-photo, .portrait), .trio .reveal.is-in img, .commitments .reveal.is-in img, .reveal.is-in:is(.banner, .reveal-img) img { clip-path: inset(0); }
+
+  /* Statistics: rules draw across */
+  .stat { border-top-color: transparent; background: linear-gradient(#00107d66, #00107d66) 0 0 / 100% 1px no-repeat; transition: background-size 1.3s var(--ease); }
+  .reveal:not(.is-in) .stat { background-size: 0 1px; }
+
+  /* Depth on large photos, where the browser supports scroll-linked animation */
+  @supports (animation-timeline: view()) {
+    :is(.banner, .about-photo, .story-photo) img { animation: drift linear both; animation-timeline: view(); }
+    .hero-slides { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+    @keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+    @keyframes sink { to { transform: translateY(16%); } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
