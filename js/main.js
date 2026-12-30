@@ -79,27 +79,50 @@ const sew = () => {
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sew); } }, { passive: true });
 sew();
 
-/* Hero slideshow: starts once the page has loaded, and can be paused */
-const slides = $$('.hero-photo');
-if (slides.length > 1 && !calm) {
-  const pause = $('.hero-pause');
-  let on = 0, timer;
-  const next = () => {
-    const to = (on + 1) % slides.length;
-    if (document.hidden || !slides[to].complete || !slides[to].naturalWidth) return;
-    slides[on].classList.remove('is-on');
-    slides[on = to].classList.add('is-on');
+/* Hero story: photo, headline, text and icon change together.
+   Plays by itself unless the visitor prefers reduced motion; the controls always work. */
+const hero = $('.hero');
+if (hero) {
+  const HOLD = 7000;
+  const photos = $$('.hero-photo', hero), chapters = $$('.chapter', hero), steps = $$('.hero-steps button', hero);
+  const pause = $('[data-hero=pause]', hero);
+  let on = 0, playing = false, timer;
+  hero.style.setProperty('--hold', HOLD + 'ms');
+
+  const queue = () => { clearTimeout(timer); if (playing) timer = setTimeout(advance, HOLD); };
+  const go = to => {
+    on = (to + chapters.length) % chapters.length;
+    [photos, chapters].forEach(set => set.forEach((el, i) => el.classList.toggle('is-on', i === on)));
+    steps.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    queue();
   };
-  const play = () => { timer = setInterval(next, 6000); };
-  pause.addEventListener('click', () => {
-    if (timer) { clearInterval(timer); timer = null; } else { next(); play(); }
-    pause.textContent = timer ? 'Pause slideshow' : 'Play slideshow';
-    $('.hero').classList.toggle('is-paused', !timer);
+  function advance() {
+    const photo = photos[(on + 1) % photos.length];
+    if (document.hidden || !photo.complete || !photo.naturalWidth) queue(); else go(on + 1);
+  }
+  const setPlaying = state => {
+    playing = state;
+    hero.classList.toggle('is-playing', playing);
+    pause.setAttribute('aria-label', playing ? 'Pause the story' : 'Play the story');
+    $('.chapters', hero).setAttribute('aria-live', playing ? 'off' : 'polite');
+    queue();
+  };
+
+  steps.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  $('[data-hero=prev]', hero).addEventListener('click', () => go(on - 1));
+  $('[data-hero=next]', hero).addEventListener('click', () => go(on + 1));
+  pause.addEventListener('click', () => setPlaying(!playing));
+  let x0, y0;
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(on + (dx < 0 ? 1 : -1));
   });
+
+  $('.hero-nav', hero).hidden = false;
   const start = () => {
-    slides.forEach(s => { if (s.dataset.srcset) s.srcset = s.dataset.srcset; });
-    pause.hidden = false;
-    play();
+    photos.forEach(p => { if (p.dataset.srcset) p.srcset = p.dataset.srcset; });
+    setPlaying(!calm);
   };
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 }
