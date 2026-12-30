@@ -307,11 +307,17 @@ address { font-style: normal; }
 
 /* ---------- Leadership ---------- */
 .leaders { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.6vw, 2.5rem); }
-.portrait { margin-bottom: 1.25rem; overflow: hidden; background: var(--stone); }
-.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1); transition: filter .7s; }
-.leaders li:hover img { filter: grayscale(0); }
+/* Portraits are cut out, so each person stands on a brand colour with a lighter tint below */
+.leader-nazrul { --tone: #6f9db6; --tint: #dde9ef; }
+.leader-nabil { --tone: #e2aa66; --tint: #f8e8d2; }
+.leader-rakib { --tone: #8fab82; --tint: #e2ebdc; }
+.leaders li { padding-bottom: 1.5rem; background: var(--tint); }
+.leaders li > :not(.portrait) { margin-inline: 1.25rem; }
+.portrait { margin-bottom: 1.25rem; overflow: hidden; background: radial-gradient(circle at 50% 38%, #ffffff73, #fff0 68%) var(--tone); }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform 1s var(--ease); }
+.leaders li:hover img { transform: scale(1.04); }
 .leaders h3 { font-size: 1.125rem; }
-.leaders p { font-size: .9375rem; color: var(--muted); }
+.leaders p { font-size: .9375rem; color: #4a504c; }
 .leaders a { display: inline-block; padding-block: .3rem; font-size: .9375rem; text-decoration-color: var(--copper); text-decoration-thickness: 1px; }
 
 /* ---------- Factory gallery ----------
@@ -574,8 +580,12 @@ address { font-style: normal; }
   .stats-grid { gap: 2.25rem 1.25rem; }
   .stages { grid-template-columns: 1fr; }
   .thread button { font-size: 0; }
-  .leaders { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
-  .leaders a { overflow-wrap: anywhere; }
+  .leaders { grid-template-columns: 1fr; gap: 1rem; }
+  .leaders li { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: 1fr auto auto 1fr; padding: 0; }
+  .leaders .portrait { grid-row: 1 / -1; margin: 0; }
+  .leaders li > :not(.portrait) { grid-column: 2; margin-inline: 1.1rem .75rem; justify-self: start; }
+  .leaders h3 { align-self: end; }
+  .leaders a { align-self: start; }
   .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; grid-auto-flow: dense; }
   .mosaic li, .mosaic-full .m-blade { grid-area: auto; }
   .mosaic li:is(.m-building, .m-cutter, .m-blade, .m-firepoint) { grid-row: span 2; }
