@@ -3,6 +3,26 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+/* Opening animation (the head script decides whether it plays). Any click, key or scroll skips it */
+const root = document.documentElement;
+if (root.classList.contains('intro-on')) {
+  let timer;
+  const skips = ['pointerdown', 'keydown', 'wheel'];
+  const lift = () => {
+    clearTimeout(timer);
+    skips.forEach(type => removeEventListener(type, lift));
+    root.classList.replace('intro-on', 'intro-lift');
+    setTimeout(() => { root.classList.remove('intro-lift', 'intro-go'); $('.intro').remove(); }, 950);
+  };
+  skips.forEach(type => addEventListener(type, lift, { passive: true }));
+  // Draw in the brand typeface, but never wait long for it
+  Promise.race([document.fonts.load('700 112px Manrope'), new Promise(r => setTimeout(r, 1000))]).catch(() => {}).then(() => {
+    if (!root.classList.contains('intro-on')) return;
+    root.classList.add('intro-go');
+    timer = setTimeout(lift, 2700);
+  });
+}
+
 /* Homepage header: transparent over the hero, solid once the page scrolls */
 const header = $('.site-header');
 if ($('.hero')) {

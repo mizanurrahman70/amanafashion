@@ -11,12 +11,21 @@
   <meta property="og:description" content="100% export-oriented knit garments manufacturer, exporter and composite unit in Narayanganj, Bangladesh.">
   <meta property="og:url" content="https://amanafashion.net/">
   <meta property="og:image" content="https://amanafashion.net/images/floor-spreading.jpg">
-  <meta name="theme-color" content="#142B3B">
+  <meta name="theme-color" content="#00107D">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // Opening animation: first homepage view of a visit only, never with reduced motion or on a link to a section
+    try {
+      if (!sessionStorage.getItem('intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('intro', '1');
+        document.documentElement.classList.add('intro-on');
+      }
+    } catch {}
+  </script>
   <script src="js/main.js" defer></script>
   <script type="application/ld+json">
   {
@@ -35,6 +44,11 @@
   </script>
 </head>
 <body>
+  <div class="intro" aria-hidden="true">
+    <svg viewBox="0 0 1000 130"><text x="500" y="100" text-anchor="middle"><tspan style="--n: 0">A</tspan><tspan style="--n: 1">M</tspan><tspan style="--n: 2">A</tspan><tspan style="--n: 3">N</tspan><tspan style="--n: 4">A</tspan> <tspan style="--n: 5">F</tspan><tspan style="--n: 6">A</tspan><tspan style="--n: 7">S</tspan><tspan style="--n: 8">H</tspan><tspan style="--n: 9">I</tspan><tspan style="--n: 10">O</tspan><tspan style="--n: 11">N</tspan></text></svg>
+    <span class="intro-line"></span>
+    <p>Made in Bangladesh. Worn Worldwide.</p>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
