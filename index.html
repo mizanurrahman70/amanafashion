@@ -72,70 +72,27 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-roledescription="carousel" aria-label="The Amana story">
-      <!-- One photo per chapter. main.js loads the later ones once the page is ready. -->
-      <div class="slides">
-        <picture class="slide is-on">
-          <source media="(max-aspect-ratio: 1/1)" srcset="images/web/hero-fabric-m-1080.webp">
-          <img src="images/web/hero-fabric-1920.webp" srcset="images/web/hero-fabric-1280.webp 1280w, images/web/hero-fabric-1920.webp 1920w, images/web/hero-fabric-2560.webp 2560w, images/web/hero-fabric-3840.webp 3840w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" fetchpriority="high" draggable="false" alt="Rolls of fabric in many colours stacked together">
+    <section class="hero">
+      <!-- The still shows first. main.js then loads the matching video and fades it in, unless the
+           visitor asked for less motion or is saving data. Swap both files in videos/ to change the film. -->
+      <div class="hero-film">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="images/web/hero-video-m-720.webp">
+          <img src="images/web/hero-video-1920.webp" srcset="images/web/hero-video-1280.webp 1280w, images/web/hero-video-1920.webp 1920w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" fetchpriority="high" alt="Cones of yarn in front of knitting machines on a factory floor">
         </picture>
-        <picture class="slide">
-          <source media="(max-aspect-ratio: 1/1)" data-srcset="images/web/hero-hands-m-1080.webp">
-          <img data-srcset="images/web/hero-hands-1280.webp 1280w, images/web/hero-hands-1920.webp 1920w, images/web/hero-hands-2560.webp 2560w, images/web/hero-hands-3840.webp 3840w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" draggable="false" alt="Close view of hands working a piece of blue knitwear">
-        </picture>
-        <picture class="slide">
-          <source media="(max-aspect-ratio: 1/1)" data-srcset="images/web/hero-shears-m-1080.webp">
-          <img data-srcset="images/web/hero-shears-1280.webp 1280w, images/web/hero-shears-1920.webp 1920w, images/web/hero-shears-2560.webp 2560w, images/web/hero-shears-3840.webp 3840w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" draggable="false" alt="Fabric shears and spools of thread on a green surface">
-        </picture>
-        <picture class="slide">
-          <source media="(max-aspect-ratio: 1/1)" data-srcset="images/web/hero-sewing-m-1080.webp">
-          <img data-srcset="images/web/hero-sewing-1280.webp 1280w, images/web/hero-sewing-1920.webp 1920w, images/web/hero-sewing-2560.webp 2560w, images/web/hero-sewing-3840.webp 3840w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" draggable="false" alt="Close view of an industrial sewing machine needle and presser foot">
-        </picture>
-        <picture class="slide">
-          <source media="(max-aspect-ratio: 1/1)" data-srcset="images/web/hero-swatches-m-1080.webp">
-          <img data-srcset="images/web/hero-swatches-1280.webp 1280w, images/web/hero-swatches-1920.webp 1920w, images/web/hero-swatches-2560.webp 2560w, images/web/hero-swatches-3840.webp 3840w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" draggable="false" alt="Fabric swatches and a colour fan laid out on a table">
-        </picture>
+        <video data-wide="videos/hero-wide.mp4" data-tall="videos/hero-tall.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="wrap hero-text">
-        <div class="chapters">
-          <div class="chapter is-on">
-            <h1><span>Made in Bangladesh.</span> <span>Worn Worldwide.</span></h1>
-            <p>Amana Fashion is a 100% export-oriented knit garments manufacturer, exporter and composite unit in Narayanganj, Bangladesh.</p>
+        <h1><span>Made in Bangladesh.</span> <span>Worn Worldwide.</span></h1>
+        <div class="hero-side">
+          <p>Amana Fashion is a 100% export-oriented knit garments manufacturer, exporter and composite unit in Narayanganj, Bangladesh.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#capabilities">Explore Our Capabilities</a>
+            <a class="link" href="#contact">Contact Our Team</a>
           </div>
-          <div class="chapter">
-            <h2><span>It Starts With</span> <span>a Steady Hand.</span></h2>
-            <p>Good knitwear begins with careful hands, and an eye for detail in every stitch.</p>
-          </div>
-          <div class="chapter">
-            <h2><span>Cut With Precision.</span> <span>Very Little Waste.</span></h2>
-            <p>Sharp tools and careful planning keep every panel accurate and fabric wastage to a minimum.</p>
-          </div>
-          <div class="chapter">
-            <h2><span>Strong Seams.</span> <span>Skilled Hands.</span></h2>
-            <p>On our sewing lines, experienced operators give each piece consistent stitching and a clean finish.</p>
-          </div>
-          <div class="chapter">
-            <h2><span>Your Design,</span> <span>Brought to Life.</span></h2>
-            <p>Share your tech packs, fabric preferences and design details, and our team will bring them to life.</p>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <a class="btn" href="#capabilities">Explore Our Capabilities</a>
-          <a class="link" href="#contact">Contact Our Team</a>
-        </div>
-        <div class="hero-nav" hidden>
-          <button type="button" data-hero="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
-          <ul class="dots">
-            <li><button type="button" aria-label="Factory" aria-current="true"></button></li>
-            <li><button type="button" aria-label="Craft"></button></li>
-            <li><button type="button" aria-label="Cutting"></button></li>
-            <li><button type="button" aria-label="Sewing"></button></li>
-            <li><button type="button" aria-label="Your design"></button></li>
-          </ul>
-          <button type="button" data-hero="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
-          <button type="button" data-hero="pause" aria-label="Pause slides"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13L18.500 12Z"/></svg></button>
         </div>
       </div>
+      <button class="film-button" type="button" aria-label="Pause video" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L18.5 12Z"/></svg></button>
     </section>
 
     <section class="section stats" aria-label="Amana in numbers">
