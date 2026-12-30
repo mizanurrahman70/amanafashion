@@ -77,8 +77,6 @@ address { font-style: normal; }
 }
 .btn:hover { background: #ffbb3d; }
 .btn:disabled { opacity: .6; cursor: wait; }
-.btn-light { color: var(--charcoal); background: var(--orange); }
-.btn-light:hover { background: #ffbb3d; }
 .link {
   display: inline-block; padding-block: .35rem; font-size: .9688rem; font-weight: 500; text-decoration: none;
   background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--ease);
@@ -253,6 +251,7 @@ address { font-style: normal; }
 }
 .collection-intro { grid-area: 1 / 8 / 2 / -1; }
 .collection-intro .lead { max-width: 28rem; margin-top: 1.5rem; }
+.p-crops img { object-position: 82% 50%; }
 .p-polos { grid-area: 1 / 1 / 3 / span 6; }
 .p-tshirts { grid-area: 2 / 7 / 3 / span 3; align-self: end; }
 .p-hoodies { grid-area: 2 / 10 / 3 / span 3; align-self: end; }
@@ -343,6 +342,10 @@ address { font-style: normal; }
 .m-sorting img { object-position: 25% 50%; }
 .m-cutting img { object-position: 62% 50%; }
 .m-marking img { object-position: 30% 50%; }
+.mosaic-full .m-sorting img { object-position: 34% 50%; }
+.mosaic-full .m-cutting img { object-position: 88% 50%; }
+.mosaic-full .m-firepoint img { object-position: 52% 50%; }
+.mosaic-full .m-sewing img { object-position: 50% 60%; }
 .mosaic span { position: absolute; inset: auto 0 0; padding: 3rem 1rem .8rem; font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--white); background: linear-gradient(#12181e00, #12181ecc); transition: opacity .45s; }
 @media (hover: hover) {
   .mosaic span { opacity: 0; }
@@ -437,6 +440,7 @@ address { font-style: normal; }
 .page-head .lead { grid-column: 9 / -1; }
 .first { padding-top: clamp(7.5rem, 10vw, 9.5rem); }
 .banner img { height: clamp(16rem, 42vw, 42rem); }
+.banner-top img { object-position: 50% 22%; }
 
 .story { align-items: start; }
 .story-text { grid-column: 1 / span 6; }
@@ -480,16 +484,25 @@ address { font-style: normal; }
 .closing h2 { max-width: 11em; margin-bottom: 2rem; }
 
 /* ---------- Footer ---------- */
-.footer-grid { display: grid; grid-template-columns: 5fr 2fr 2fr 3fr; gap: 3rem var(--gap); padding-block: clamp(4rem, 7vw, 6.5rem); font-size: .9688rem; }
-.footer-brand img { width: 15rem; }
-.footer-brand p { max-width: 24rem; margin-top: 1.75rem; }
-.site-footer h2 { margin-bottom: 1rem; font: 500 .9688rem/1.5 var(--body); letter-spacing: 0; }
-.site-footer a { text-decoration: none; transition: color .3s; }
-.site-footer a:hover { color: var(--charcoal); text-decoration: underline; text-decoration-color: var(--orange); }
-.site-footer li a { display: inline-block; padding-block: .2rem; }
-.site-footer address p + p { margin-top: 1rem; }
-.footer-end { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; font-size: .875rem; }
-.site-footer { background: linear-gradient(#a9d3e6, #a9d3e6) 50% calc(100% - 4.5rem) / calc(100% - 2 * var(--gutter)) 1px no-repeat var(--stone); }
+.footer-grid { display: grid; grid-template-columns: 5fr 2fr 2fr 3fr; gap: 3rem var(--gap); padding-block: clamp(4rem, 7vw, 6.5rem) clamp(3rem, 5vw, 4.5rem); }
+.footer-brand img { width: 16rem; }
+.footer-brand p { max-width: 21em; margin-top: 1.75rem; font: 500 clamp(1.1875rem, 1.5vw, 1.4375rem)/1.45 var(--sans); letter-spacing: -.015em; }
+.site-footer h2 { margin-bottom: 1.1rem; font: 400 .9375rem/1.5 var(--body); letter-spacing: 0; color: var(--muted); }
+.site-footer a { font-weight: 500; text-decoration: none; transition: color .3s; }
+.site-footer a:hover { color: var(--sky-text); }
+.site-footer li a { display: inline-block; padding-block: .3rem; }
+.site-footer address p + p { margin-top: 1.1rem; }
+.footer-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); font-size: .9375rem; }
+.footer-end div { display: flex; align-items: center; gap: .75rem; }
+.footer-end [href="#"] { margin-left: .5rem; }
+.footer-end a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+.footer-end svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The official Facebook mark, in its own colours */
+.footer-end .social svg { width: 2.75rem; height: 2.75rem; stroke: none; transition: transform .35s var(--ease); }
+.footer-end .social:hover svg { transform: translateY(-3px); }
+/* The company name, set to the full width and resting on the bottom edge of the page */
+.footer-name { display: block; width: 100%; height: auto; }
+.footer-name text { font: 700 150px/1 var(--sans); fill: #c3e8f8; }
 
 /* ---------- Motion ----------
    Nothing here runs for visitors who ask for reduced motion. */
@@ -658,6 +671,8 @@ address { font-style: normal; }
   .points > div { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid address { grid-column: 1 / -1; }
+  .footer-end div { flex-wrap: wrap; }
+  .footer-end { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
 }
 /* Service rows stack a little earlier than the rest of the mobile layout */
 @media (max-width: 760px) {
