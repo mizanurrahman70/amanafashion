@@ -237,17 +237,27 @@ address { font-style: normal; }
 .products .product-photo { grid-area: 1 / 1; }
 .product-note { font-size: .9375rem; line-height: 1.55; color: var(--muted); }
 @media (hover: hover) {
-  /* Plain text straight on the photo. The letters carry their own shadow to stay readable */
+  /* Same treatment as the workplace cards: dark fade, orange line, name, then the text */
   .product-note {
-    grid-area: 1 / 1; align-self: end; z-index: 1; padding: clamp(1rem, 1.6vw, 1.75rem);
-    font-size: 1rem; font-weight: 600; color: var(--white);
-    text-shadow: 0 0 2px #000000d9, 0 0 5px #000000cc, 0 1px 10px #000000b3, 0 0 22px #00000099;
-    opacity: 0; transform: translateY(1rem); transition: opacity .4s, transform .6s var(--ease);
+    grid-area: 1 / 1; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: clamp(1.25rem, 1.6vw, 1.75rem); font-size: .9375rem; line-height: 1.55; color: #f3f6f8;
+    background: linear-gradient(#12181e00 10%, #12181ecc 52%, #12181ef2);
+    opacity: 0; transition: opacity .45s;
   }
-  .products li:is(:hover, :focus-visible) .product-note { opacity: 1; transform: none; }
-  :is(.p-polos, .p-knit) .product-note { font-size: 1.125rem; }
-  /* The cardigan sits on a pale ground, so its text is dark */
-  .p-knit .product-note { color: var(--charcoal); text-shadow: none; }
+  .product-note::before {
+    content: attr(data-name); content: attr(data-name) / ""; margin-bottom: .6rem; padding-top: 1.25rem;
+    font: 500 1.375rem/1.2 var(--sans); letter-spacing: -.02em; color: var(--white);
+    background: linear-gradient(var(--orange), var(--orange)) 0 0 / 2.5rem 2px no-repeat; transition: background-size .8s var(--ease);
+  }
+  .products li:is(:hover, :focus-visible) .product-note { opacity: 1; }
+  .products li:is(:hover, :focus-visible) .product-note::before { background-size: 5.5rem 2px; }
+  :is(.p-polos, .p-knit) .product-note { padding: clamp(1.25rem, 2.2vw, 2.25rem); padding-right: max(2.25rem, calc(100% - 29rem)); font-size: 1rem; line-height: 1.6; }
+  :is(.p-polos, .p-knit) .product-note::before { margin-bottom: .75rem; font-size: clamp(1.375rem, 1.8vw, 1.75rem); }
+}
+/* Narrow photos on small laptops: tighter text over a fuller fade */
+@media (hover: hover) and (max-width: 1200px) {
+  .products li:not(.p-polos, .p-knit) .product-note { padding: 1rem; font-size: .875rem; line-height: 1.45; background: linear-gradient(#12181e59, #12181ed9 40%, #12181ef2); }
+  .products li:not(.p-polos, .p-knit) .product-note::before { padding-top: .8rem; margin-bottom: .4rem; font-size: 1.1875rem; }
 }
 .collection-intro { grid-area: 1 / 8 / 2 / -1; }
 .collection-intro .lead { max-width: 28rem; margin-top: 1.5rem; }
