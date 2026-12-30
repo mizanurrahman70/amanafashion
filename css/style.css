@@ -264,14 +264,46 @@ address { font-style: normal; }
 .more-products { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
 .more-products li:first-child { grid-column-start: 4; }
 
-/* ---------- Workplace commitments ---------- */
-.sticky { position: sticky; top: 8rem; align-self: start; }
-.commitments { grid-column: 6 / -1; }
-.commitments li { display: grid; grid-template-columns: 9.5rem 1fr 1.35fr; gap: clamp(1.25rem, 2.2vw, 2.25rem); align-items: center; padding-block: 1.5rem; border-top: 1px solid #ffffff2e; }
-.commitments li:last-child { border-bottom: 1px solid #ffffff2e; }
-.commitments .photo { aspect-ratio: 3 / 2; background: #ffffff1a; }
-.commitments li:hover img { transform: scale(1.05); }
-.commitments p { font-size: .9688rem; line-height: 1.6; }
+/* ---------- Workplace commitments ----------
+   People first, in two wide panels; then the work, in three tall ones. */
+.care-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem var(--gap); align-items: end; }
+.care-head h2 { grid-column: 1 / span 8; font-size: clamp(2.25rem, 4.7vw, 4.5rem); line-height: 1.05; letter-spacing: -.04em; }
+.care-head > div { grid-column: 9 / -1; }
+.care-head .link { margin-top: 1rem; color: var(--white); }
+.care h3 { font-size: clamp(1.375rem, 1.8vw, 1.75rem); letter-spacing: -.02em; }
+.care-text p { margin-top: .75rem; font-size: 1rem; line-height: 1.6; }
+.care .photo { background: #ffffff14; }
+
+/* Two wide panels, then three tall ones. The panel under the pointer widens and the others make room. */
+.care-row { display: grid; gap: var(--gap); transition: grid-template-columns .8s var(--ease); }
+.care-people { grid-template-columns: 1fr 1fr; height: clamp(24rem, 32vw, 32rem); margin-block: clamp(3rem, 6vw, 5.5rem) var(--gap); }
+.care-work { grid-template-columns: 1fr 1fr 1fr; height: clamp(27rem, 38vw, 38rem); }
+.care-row li { position: relative; min-width: 0; overflow: hidden; }
+.care-row .photo { position: absolute; inset: 0; }
+.care-row li::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(#10232f00, #10232fcc 55%, #10232ff2); }
+.care-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(1.25rem, 2.2vw, 2.25rem); }
+.care-text::before { content: ""; display: block; width: 2.5rem; height: 2px; margin-bottom: 1.25rem; background: var(--copper); transition: width .8s var(--ease); }
+.care-text p { max-width: 27rem; color: #e6eaec; }
+.care-people li:nth-child(1) img { object-position: 60% 50%; }
+.care-people li:nth-child(2) img { object-position: 30% 50%; }
+.care-work li:nth-child(1) img { object-position: 38% 50%; }
+.care-work li:nth-child(2) img { object-position: 56% 50%; }
+.care-work li:nth-child(3) img { object-position: 74% 50%; }
+@media (hover: hover) and (min-width: 1001px) {
+  .care-people:has(li:first-child:hover) { grid-template-columns: 1.35fr 1fr; }
+  .care-people:has(li:last-child:hover) { grid-template-columns: 1fr 1.35fr; }
+  .care-work:has(li:nth-child(1):hover) { grid-template-columns: 1.55fr 1fr 1fr; }
+  .care-work:has(li:nth-child(2):hover) { grid-template-columns: 1fr 1.55fr 1fr; }
+  .care-work:has(li:nth-child(3):hover) { grid-template-columns: 1fr 1fr 1.55fr; }
+  .care-row li:hover .care-text::before { width: 5.5rem; }
+}
+@media (max-width: 900px) {
+  .care-head :is(h2, div) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .care-row { grid-template-columns: 1fr; height: auto; }
+  .care-row li { aspect-ratio: 1 / 1.08; max-height: 34rem; width: 100%; }
+}
 
 /* ---------- Leadership ---------- */
 .leaders { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.6vw, 2.5rem); }
@@ -487,8 +519,7 @@ address { font-style: normal; }
   .hero :is(h1, h2), .hero-actions, .hero-nav { grid-column: 1 / -1; grid-row: auto; }
   .chapter { align-content: end; row-gap: 1.25rem; }
   .chapter p { grid-column: 1 / span 8; }
-  .side, .leaders, .commitments, .contact-main, .faq-list, .concerns { grid-column: 1 / -1; }
-  .sticky { position: static; }
+  .side, .leaders, .contact-main, .faq-list, .concerns { grid-column: 1 / -1; }
   .side { margin-bottom: 2.5rem; }
   .side p { max-width: 36rem; }
   .stats-lead, .stats-grid { grid-column: 1 / -1; }
@@ -543,8 +574,6 @@ address { font-style: normal; }
   .stats-grid { gap: 2.25rem 1.25rem; }
   .stages { grid-template-columns: 1fr; }
   .thread button { font-size: 0; }
-  .commitments li { grid-template-columns: 6.5rem 1fr; gap: .35rem 1.1rem; align-items: start; }
-  .commitments .photo { grid-row: span 2; margin-top: .3rem; }
   .leaders { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
   .leaders a { overflow-wrap: anywhere; }
   .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; grid-auto-flow: dense; }
