@@ -38,11 +38,12 @@ function countUp(el) {
   })(start);
 }
 if (!calm) {
+  const photoOf = new Map();
   const seen = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       seen.unobserve(e.target);
-      e.target.classList.add('is-in');
+      (photoOf.get(e.target) ?? e.target).classList.add('is-in');
       $$('[data-count]', e.target).forEach(countUp);
     }
   }, { threshold: 0.12 });
@@ -54,77 +55,32 @@ if (!calm) {
       $$('img[loading=lazy]', e.target).forEach(img => { img.loading = 'eager'; });
     }
   }, { rootMargin: '1000px 0px' });
-  $$('.stats-grid, .head, .page-head h1, .page-head p, .closing .wrap, .banner, .clients li, .faq details, .contact-main, .office, .about-photo, .about-text, .story-photo, .points > div, .concerns li, .unit, .unit-row, .trio li, .more-products, .products > li, .commitments li, .leaders li, .mosaic li, .certs li, .quotes figure')
-    .forEach(el => {
-      el.classList.add('reveal');
-      // siblings follow one another
-      const i = el.matches('li, figure, details, .points > div') ? [...el.parentElement.children].indexOf(el) : 0;
-      el.style.setProperty('--wait', (i % 4) * 90 + 'ms');
-      seen.observe(el);
-      near.observe(el);
-    });
+  const reveal = (el, name) => {
+    el.classList.add(name);
+    // siblings follow one another
+    const item = el.closest('li, .stat, .points > div');
+    if (item) el.style.setProperty('--wait', ([...item.parentElement.children].indexOf(item) % 3) * 90 + 'ms');
+    // A clipped photo has no visible area to observe, so its parent stands in for it
+    if (name === 'reveal-photo') photoOf.set(el.parentElement, el);
+    seen.observe(name === 'reveal-photo' ? el.parentElement : el);
+    near.observe(el.parentElement);
+  };
+  $$('.stat, .stats-lead, .head > *, .page-head h1, .page-head .lead, .about-text, .story-text, .side, .collection-intro, .collection-note, .quote-text, .contact-main, .faq details, .concerns li, .commitments li, .certs, .clients, .unit-text, .closing-text')
+    .forEach(el => reveal(el, 'reveal'));
+  $$('.stage .photo, .about-photo .photo, .story-photo, .unit-row > .photo, .trio .photo, .product-photo, .portrait, .quote .photo, .mosaic a')
+    .forEach(el => reveal(el, 'reveal-photo'));
 }
 
-/* Scroll progress, drawn as a running stitch under the header */
-const stitch = document.createElement('span');
-stitch.className = 'stitch';
-stitch.setAttribute('aria-hidden', 'true');
-header.append(stitch);
-let queued = false;
-const sew = () => {
-  queued = false;
-  const room = document.documentElement.scrollHeight - innerHeight;
-  stitch.style.setProperty('--sewn', room > 0 ? Math.min(scrollY / room, 1) : 0);
-};
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sew); } }, { passive: true });
-sew();
-
-/* Hero story: photo, headline, text and icon change together.
-   Plays by itself unless the visitor prefers reduced motion; the controls always work. */
-const hero = $('.hero');
-if (hero) {
-  const HOLD = 7000;
-  const photos = $$('.hero-photo', hero), chapters = $$('.chapter', hero), steps = $$('.hero-steps button', hero);
-  const pause = $('[data-hero=pause]', hero);
-  let on = 0, playing = false, timer;
-  hero.style.setProperty('--hold', HOLD + 'ms');
-
-  const queue = () => { clearTimeout(timer); if (playing) timer = setTimeout(advance, HOLD); };
-  const go = to => {
-    on = (to + chapters.length) % chapters.length;
-    [photos, chapters].forEach(set => set.forEach((el, i) => el.classList.toggle('is-on', i === on)));
-    steps.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-    queue();
-  };
-  function advance() {
-    const photo = photos[(on + 1) % photos.length];
-    if (document.hidden || !photo.complete || !photo.naturalWidth) queue(); else go(on + 1);
-  }
-  const setPlaying = state => {
-    playing = state;
-    hero.classList.toggle('is-playing', playing);
-    pause.setAttribute('aria-label', playing ? 'Pause the story' : 'Play the story');
-    $('.chapters', hero).setAttribute('aria-live', playing ? 'off' : 'polite');
-    queue();
-  };
-
-  steps.forEach((b, i) => b.addEventListener('click', () => go(i)));
-  $('[data-hero=prev]', hero).addEventListener('click', () => go(on - 1));
-  $('[data-hero=next]', hero).addEventListener('click', () => go(on + 1));
-  pause.addEventListener('click', () => setPlaying(!playing));
-  let x0, y0;
-  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  hero.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(on + (dx < 0 ? 1 : -1));
-  });
-
-  $('.hero-nav', hero).hidden = false;
-  const start = () => {
-    photos.forEach(p => { if (p.dataset.srcset) p.srcset = p.dataset.srcset; });
-    setPlaying(!calm);
-  };
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+/* Services page: mark the unit being read in the section links */
+const unitLinks = $$('.unit-nav a');
+if (unitLinks.length) {
+  const reading = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const link = unitLinks.find(a => a.hash === '#' + e.target.id);
+      if (e.isIntersecting) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-45% 0px -54%' });
+  $$('.unit-row').forEach(el => reading.observe(el));
 }
 
 /* Gallery lightbox: links still open the photo if <dialog> is unavailable */
