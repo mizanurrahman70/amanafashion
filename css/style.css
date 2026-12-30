@@ -168,28 +168,57 @@ address { font-style: normal; }
 .about-text p:not(.label) + p { margin-top: 1.1rem; }
 .about-text .link { margin-top: 2rem; }
 
-/* ---------- Manufacturing stages ----------
-   Two staggered columns: 03 and 06 on the left, 04 and 05 on the right. */
-.stages { row-gap: clamp(3rem, 5.5vw, 5.5rem); }
-.stage a { display: grid; grid-template-columns: 2.75rem 1fr; text-decoration: none; }
-.stage .photo { grid-column: 1 / -1; aspect-ratio: 3 / 2; margin-bottom: 1.1rem; }
-.stage-no { font: 500 .8125rem/1.8rem var(--body); font-variant-numeric: tabular-nums; color: var(--muted); }
-.stage h3 { justify-self: start; background: linear-gradient(var(--copper), var(--copper)) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
-.stage a:hover h3 { background-size: 100% 1px; }
-.stage p { grid-column: 2; max-width: 27rem; margin-top: .3rem; font-size: .9688rem; line-height: 1.6; color: var(--muted); }
-.s-raw { grid-area: 1 / 1 / 2 / span 7; }
-/* The lime work table in this photo needs a firmer hand than the shared grade */
-.s-knit img, #dyeing img { filter: saturate(.55); }
-.s-knit { grid-area: 1 / 9 / 2 / span 4; align-self: end; }
-.s-cut { grid-area: 2 / 1 / 4 / span 5; }
-.s-cut .photo { aspect-ratio: 4 / 5; }
-.s-cut img { object-position: 54% 50%; }
-.s-print { grid-area: 2 / 7 / 3 / span 4; }
-.s-sew { grid-area: 3 / 6 / 5 / span 7; align-self: end; }
-.s-pack { grid-area: 4 / 1 / 5 / span 4; align-self: end; }
+/* ---------- Manufacturing story ----------
+   Base: a three-column grid. .is-pinned (main.js): one full screen per stage, driven by scroll.
+   --at runs from 0 to 5 through the six stages; --in is how far a stage's photo has wiped in. */
+#dyeing img { filter: saturate(.55); } /* the lime work table needs a firmer hand than the shared grade */
+.process-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 4rem; padding-block: var(--space) clamp(2.5rem, 5vw, 4.5rem); }
+.process-intro h2 { max-width: 9em; font-size: clamp(2.375rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -.045em; }
+.process-intro > div { max-width: 23rem; }
+.process-intro .link { margin-top: 1rem; }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem var(--gap); padding-bottom: var(--space); }
+.stage .photo { aspect-ratio: 3 / 2; background: #ffffff14; }
+.stage-text { margin-top: 1.25rem; }
+.stage-no { font-size: .9375rem; }
+.stage h3 { margin: .15rem 0 .5rem; font-size: 1.5rem; }
+.stage .link { margin-top: .75rem; }
+.thread[hidden] { display: none; }
+
+.is-pinned .story-track { height: 520vh; }
+.is-pinned .story-screen { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.is-pinned .stages { position: static; display: block; padding: 0; }
+.is-pinned .stage { position: absolute; inset: 0; pointer-events: none; }
+/* The glow: a 96px blurred copy of the photo, stretched across the screen */
+.is-pinned .stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--navy), #142b3b99 38%, #142b3bcc), var(--glow) 50% / cover; opacity: 0; transition: opacity .9s; }
+.is-pinned .stage.is-now::before { opacity: 1; }
+.is-pinned .stage .photo {
+  position: absolute; z-index: 1; right: 0; top: calc(50% - .25rem); width: var(--frame); height: min(70svh, 44rem); aspect-ratio: auto; transform: translateY(-50%);
+  clip-path: inset(calc((1 - var(--in, 0)) * 100%) 0 0); background: none;
+}
+.is-pinned .stage .photo img { transform: scale(calc(1.18 - .18 * var(--in, 0))); transition: none; }
+.is-pinned .process-intro { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+.is-pinned { --edge: max(var(--gutter), calc((100vw - 96rem) / 2 + var(--gutter))); --frame: 55vw; }
+.is-pinned .stage-text {
+  position: absolute; z-index: 2; left: var(--edge); top: calc(50% - .25rem); width: calc(100vw - var(--edge) - var(--frame) - 2rem); margin: 0;
+  transform: translateY(-50%); visibility: hidden; transition: visibility 0s .35s;
+}
+.is-pinned .stage-text > * { opacity: 0; transform: translateY(-1.75rem); transition: opacity .3s, transform .35s; }
+.is-pinned .is-now ~ .stage .stage-text > * { transform: translateY(1.75rem); }
+.is-pinned .is-now .stage-text { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.is-pinned .is-now .stage-text > * { opacity: 1; transform: none; transition: opacity .55s .12s, transform .8s var(--ease) .12s; }
+.is-pinned .is-now .stage-text > :nth-child(n + 3) { transition-delay: .22s; }
+.is-pinned .stage h3 { margin: .5rem 0 1.5rem -.04em; font-size: clamp(3rem, 6.9vw, 7.5rem); line-height: .96; letter-spacing: -.055em; }
+.is-pinned .stage-text > p:not(.stage-no) { max-width: 23rem; font-size: 1.125rem; line-height: 1.6; color: #dfe4e6; }
+.is-pinned .stage .link { margin-top: 1.5rem; color: var(--white); }
+
+.thread { position: absolute; inset: auto 0 clamp(1rem, 3.5vh, 2.25rem); z-index: 3; display: grid; grid-template-columns: repeat(6, 1fr); }
+.thread::before, .thread::after { content: ""; position: absolute; inset: 0 var(--gutter) auto; height: 1px; background: #ffffff4d; }
+.thread::after { height: 3px; top: -1px; background: var(--copper); transform: scaleX(var(--sewn, 0)); transform-origin: left; }
+.thread button { width: 100%; min-height: 3rem; padding: .9rem .5rem .5rem 0; border: 0; background: none; color: #c9d0d3; font: 500 .9375rem/1.4 var(--body); text-align: left; cursor: pointer; transition: color .3s; }
+.thread button:is(:hover, [aria-current]) { color: var(--white); }
 
 .photo img, .product-photo img, .mosaic img { transition: transform 1.4s var(--ease); }
-:is(.stage a, .products li, .more-products li, .mosaic a, .unit-row):hover img { transform: scale(1.03); }
+:is(.products li, .more-products li, .mosaic a, .unit-row):hover img { transform: scale(1.03); }
 
 /* ---------- Products ---------- */
 .collection { row-gap: clamp(3rem, 5vw, 5rem); }
@@ -470,6 +499,17 @@ address { font-style: normal; }
   .p-knit img { aspect-ratio: 5 / 4; }
 }
 
+/* The pinned story on narrow screens: photo above, words below */
+@media (max-width: 900px) {
+  .stages { grid-template-columns: 1fr 1fr; }
+  .is-pinned { --frame: 100vw; }
+  .is-pinned .stage .photo { inset: 5rem 0 auto; height: 47svh; transform: none; }
+  .is-pinned .stage-text { top: calc(5rem + 47svh + clamp(1rem, 3svh, 2rem)); width: auto; right: var(--edge); transform: none; }
+  .is-pinned .stage h3 { margin: .1rem 0 .6rem -.03em; font-size: clamp(2.5rem, min(13vw, 8svh), 5.5rem); white-space: nowrap; }
+  .is-pinned .stage-text > p:not(.stage-no) { max-width: 32rem; font-size: 1rem; }
+  .is-pinned .stage .link { margin-top: .6rem; }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   body { font-size: 1rem; }
@@ -479,10 +519,8 @@ address { font-style: normal; }
   .hero::after { background: linear-gradient(#0f212ea3, #0f212e40 22%, #0f212e80 45%, #0f212ee6 72%, #0f212ef2); }
   .head > h2, .head > :not(h2), .page-head h1, .page-head .lead { grid-column: 1 / -1; }
   .stats-grid { gap: 2.25rem 1.25rem; }
-  .stages { display: grid; grid-template-columns: 1fr; row-gap: 2.75rem; }
-  .stage { grid-area: auto; }
-  .s-knit, .s-pack { width: 80%; justify-self: end; }
-  .s-print { width: 80%; }
+  .stages { grid-template-columns: 1fr; }
+  .thread button { font-size: 0; }
   .commitments li { grid-template-columns: 6.5rem 1fr; gap: .35rem 1.1rem; align-items: start; }
   .commitments .photo { grid-row: span 2; margin-top: .3rem; }
   .leaders { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }

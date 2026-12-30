@@ -65,9 +65,9 @@ if (!calm) {
     seen.observe(name === 'reveal-photo' ? el.parentElement : el);
     near.observe(el.parentElement);
   };
-  $$('.stat, .stats-lead, .head > *, .page-head h1, .page-head .lead, .about-text, .story-text, .side, .collection-intro, .collection-note, .quote-text, .contact-main, .faq details, .concerns li, .commitments li, .certs, .clients, .unit-text, .closing-text')
+  $$('.process-intro > *, .stat, .stats-lead, .head > *, .page-head h1, .page-head .lead, .about-text, .story-text, .side, .collection-intro, .collection-note, .quote-text, .contact-main, .faq details, .concerns li, .commitments li, .certs, .clients, .unit-text, .closing-text')
     .forEach(el => reveal(el, 'reveal'));
-  $$('.stage .photo, .about-photo .photo, .story-photo, .unit-row > .photo, .trio .photo, .product-photo, .portrait, .quote .photo, .mosaic a')
+  $$('.about-photo .photo, .story-photo, .unit-row > .photo, .trio .photo, .product-photo, .portrait, .quote .photo, .mosaic a')
     .forEach(el => reveal(el, 'reveal-photo'));
 }
 
@@ -147,6 +147,48 @@ if (hero) {
   };
   go(0);
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
+}
+
+/* Manufacturing story: the screen holds still while scrolling takes the garment through six stages.
+   Without this, or with reduced motion, or on very short screens, the stages stay a plain grid. */
+const story = $('.process');
+if (story) {
+  const track = $('.story-track', story), stages = $$('.stage', story), thread = $('.thread', story), steps = $$('button', thread);
+  const last = stages.length - 1, fits = matchMedia('(min-height: 540px)');
+  let pinned = false, now = -1, waiting = false;
+  const top = () => track.getBoundingClientRect().top + scrollY;
+  const room = () => track.offsetHeight - $('.story-screen', story).offsetHeight;
+  const draw = () => {
+    waiting = false;
+    if (!pinned) return;
+    const at = Math.min(Math.max((scrollY - top()) / room(), 0), 1) * last;
+    // Each photo rests, then wipes in over the middle half of the way to it
+    stages.forEach((el, i) => el.style.setProperty('--in', i ? Math.min(Math.max((at - i + .75) / .5, 0), 1) : 1));
+    thread.style.setProperty('--sewn', at === last ? 1 : (at + .5) / (last + 1));
+    if (Math.round(at) === now) return;
+    now = Math.round(at);
+    stages.forEach((el, i) => el.classList.toggle('is-now', i === now));
+    steps.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  };
+  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
+  const setPinned = () => {
+    pinned = !calm && fits.matches;
+    story.classList.toggle('is-pinned', pinned);
+    thread.hidden = !pinned;
+    now = -1;
+    draw();
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  fits.addEventListener('change', setPinned);
+  steps.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: top() + room() * i / last })));
+  // Fetch every photo before the first one is needed, so no wipe opens onto an empty frame
+  new IntersectionObserver((entries, o) => {
+    if (!entries[0].isIntersecting) return;
+    o.disconnect();
+    $$('img', story).forEach(img => { img.loading = 'eager'; });
+  }, { rootMargin: '1200px 0px' }).observe(story);
+  setPinned();
 }
 
 /* Services page: mark the unit being read in the section links */

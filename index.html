@@ -169,65 +169,83 @@
       </div>
     </section>
 
-    <section class="section" id="capabilities" aria-labelledby="cap-h">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="cap-h">From raw material to packed carton</h2>
-          <div>
-            <p>Every stage of a garment has its own specialist team and equipment.</p>
-            <a class="link" href="services.html">See how each unit works</a>
-          </div>
+    <section class="navy process" id="capabilities" aria-labelledby="cap-h">
+      <div class="wrap process-intro">
+        <h2 id="cap-h">From raw material to packed carton</h2>
+        <div>
+          <p>Every stage of a garment has its own specialist team and equipment.</p>
+          <a class="link" href="services.html">See how each unit works</a>
         </div>
-        <ol class="grid stages">
-          <li class="stage s-raw">
-            <a href="services.html#dyeing">
-              <div class="photo"><img src="images/web/knitting-700.webp" srcset="images/web/knitting-700.webp 700w, images/web/knitting-1200.webp 1200w, images/web/knitting-1920.webp 1920w" sizes="(max-width: 640px) 100vw, 58vw" width="1920" height="1072" loading="lazy" alt="Bundles of white knit fabric on a long table"></div>
-              <span class="stage-no">01</span>
-              <h3>Raw Material</h3>
-              <p>Fabric dyed in-house with eco-friendly technology, for rich, uniform colour.</p>
-            </a>
-          </li>
-          <li class="stage s-knit">
-            <a href="services.html#knitting">
-              <div class="photo"><img src="images/web/dyeing-960.webp" srcset="images/web/dyeing-480.webp 480w, images/web/dyeing-960.webp 960w, images/web/dyeing-1920.webp 1920w" sizes="(max-width: 640px) 80vw, 32vw" width="1920" height="1263" loading="lazy" alt="Four colleagues sorting grey knit fabric around a green table"></div>
-              <span class="stage-no">02</span>
-              <h3>Knitting</h3>
-              <p>Circular and flat knitting machines produce consistent, durable, soft fabric from the first stitch.</p>
-            </a>
-          </li>
-          <li class="stage s-cut">
-            <a href="services.html#cutting">
-              <div class="photo"><img src="images/web/waste-1920.webp" srcset="images/web/waste-600.webp 600w, images/web/waste-1920.webp 1920w" sizes="(max-width: 640px) 190vw, 78vw" width="1920" height="1280" loading="lazy" alt="An operator in a protective glove steering a straight-knife cutter through layered fabric"></div>
-              <span class="stage-no">03</span>
-              <h3>Cutting</h3>
-              <p>Skilled operators and modern cutting machines keep every panel accurate and fabric wastage to a minimum.</p>
-            </a>
-          </li>
-          <li class="stage s-print">
-            <a href="services.html#printing">
-              <div class="photo"><img src="images/web/printing-960.webp" srcset="images/web/printing-480.webp 480w, images/web/printing-960.webp 960w, images/web/printing-1920.webp 1920w" sizes="(max-width: 640px) 80vw, 32vw" width="1920" height="1263" loading="lazy" alt="A wide-format flatbed machine working on dark fabric"></div>
-              <span class="stage-no">04</span>
-              <h3>Printing</h3>
-              <p>Screen, heat transfer and digital printing, made to stay vibrant and last.</p>
-            </a>
-          </li>
-          <li class="stage s-sew">
-            <a href="services.html#sewing">
-              <div class="photo"><img src="images/web/sewing-700.webp" srcset="images/web/sewing-700.webp 700w, images/web/sewing-1200.webp 1200w, images/web/sewing-1920.webp 1920w" sizes="(max-width: 640px) 110vw, 58vw" width="1920" height="1080" loading="lazy" alt="Operators at work on a sewing line beside large cones of white thread"></div>
-              <span class="stage-no">05</span>
-              <h3>Sewing</h3>
-              <p>Experienced operators give each piece consistent stitching, strong seams and a clean finish.</p>
-            </a>
-          </li>
-          <li class="stage s-pack">
-            <a href="services.html#finishing">
-              <div class="photo"><img src="images/web/finishing-960.webp" srcset="images/web/finishing-480.webp 480w, images/web/finishing-960.webp 960w, images/web/finishing-1920.webp 1920w" sizes="(max-width: 640px) 80vw, 32vw" width="1920" height="1263" loading="lazy" alt="Finishing staff sorting tall stacks of grey garments"></div>
-              <span class="stage-no">06</span>
-              <h3>Packing</h3>
-              <p>Trimming, pressing, tagging and packing. Every garment leaves ready for delivery.</p>
-            </a>
-          </li>
-        </ol>
+      </div>
+      <!-- A plain grid of six stages. Where there is room and motion is welcome, main.js adds
+           .is-pinned: the screen holds still and scrolling moves the garment through the factory. -->
+      <div class="story-track">
+        <div class="story-screen">
+          <ol class="wrap stages">
+            <li class="stage" style="--i: 0; --glow: url(../images/web/stage-raw-glow.webp)">
+              <div class="photo"><img src="images/web/stage-raw-750.webp" srcset="images/web/stage-raw-750.webp 750w, images/web/stage-raw-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="Bundles of white knit fabric on a long table"></div>
+              <div class="stage-text">
+                <p class="stage-no">1 of 6</p>
+                <h3>Raw Material</h3>
+                <p>Fabric dyed in-house with eco-friendly technology, for rich, uniform colour.</p>
+                <a class="link" href="services.html#dyeing" aria-label="See the dyeing unit">See the unit</a>
+              </div>
+            </li>
+            <li class="stage" style="--i: 1; --glow: url(../images/web/stage-knitting-glow.webp)">
+              <div class="photo"><img src="images/web/stage-knitting-750.webp" srcset="images/web/stage-knitting-750.webp 750w, images/web/stage-knitting-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="Workers sorting high piles of knit fabric"></div>
+              <div class="stage-text">
+                <p class="stage-no">2 of 6</p>
+                <h3>Knitting</h3>
+                <p>Circular and flat knitting machines produce consistent, durable, soft fabric from the first stitch.</p>
+                <a class="link" href="services.html#knitting" aria-label="See the knitting unit">See the unit</a>
+              </div>
+            </li>
+            <li class="stage" style="--i: 2; --glow: url(../images/web/stage-cutting-glow.webp)">
+              <div class="photo"><img src="images/web/stage-cutting-750.webp" srcset="images/web/stage-cutting-750.webp 750w, images/web/stage-cutting-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="A gloved hand guiding layered fabric past a straight-knife cutting blade"></div>
+              <div class="stage-text">
+                <p class="stage-no">3 of 6</p>
+                <h3>Cutting</h3>
+                <p>Skilled operators and modern cutting machines keep every panel accurate and fabric wastage to a minimum.</p>
+                <a class="link" href="services.html#cutting" aria-label="See the cutting unit">See the unit</a>
+              </div>
+            </li>
+            <li class="stage" style="--i: 3; --glow: url(../images/web/stage-printing-glow.webp)">
+              <div class="photo"><img src="images/web/stage-printing-750.webp" srcset="images/web/stage-printing-750.webp 750w, images/web/stage-printing-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="A wide-format flatbed machine working on dark fabric"></div>
+              <div class="stage-text">
+                <p class="stage-no">4 of 6</p>
+                <h3>Printing</h3>
+                <p>Screen, heat transfer and digital printing, made to stay vibrant and last.</p>
+                <a class="link" href="services.html#printing" aria-label="See the printing unit">See the unit</a>
+              </div>
+            </li>
+            <li class="stage" style="--i: 4; --glow: url(../images/web/stage-sewing-glow.webp)">
+              <div class="photo"><img src="images/web/stage-sewing-750.webp" srcset="images/web/stage-sewing-750.webp 750w, images/web/stage-sewing-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="Operators at work on a sewing line beside large cones of white thread"></div>
+              <div class="stage-text">
+                <p class="stage-no">5 of 6</p>
+                <h3>Sewing</h3>
+                <p>Experienced operators give each piece consistent stitching, strong seams and a clean finish.</p>
+                <a class="link" href="services.html#sewing" aria-label="See the sewing unit">See the unit</a>
+              </div>
+            </li>
+            <li class="stage" style="--i: 5; --glow: url(../images/web/stage-packing-glow.webp)">
+              <div class="photo"><img src="images/web/stage-packing-750.webp" srcset="images/web/stage-packing-750.webp 750w, images/web/stage-packing-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="1500" height="1000" loading="lazy" alt="Finishing staff sorting tall stacks of grey garments"></div>
+              <div class="stage-text">
+                <p class="stage-no">6 of 6</p>
+                <h3>Packing</h3>
+                <p>Trimming, pressing, tagging and packing. Every garment leaves ready for delivery.</p>
+                <a class="link" href="services.html#finishing" aria-label="See the finishing unit">See the unit</a>
+              </div>
+            </li>
+          </ol>
+          <ol class="wrap thread" aria-label="Go to stage" hidden>
+            <li><button type="button" aria-current="step">Raw Material</button></li>
+            <li><button type="button">Knitting</button></li>
+            <li><button type="button">Cutting</button></li>
+            <li><button type="button">Printing</button></li>
+            <li><button type="button">Sewing</button></li>
+            <li><button type="button">Packing</button></li>
+          </ol>
+        </div>
       </div>
     </section>
 
