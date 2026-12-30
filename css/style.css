@@ -229,6 +229,23 @@ address { font-style: normal; }
 .cutout img { object-fit: contain; padding: 9%; mix-blend-mode: multiply; }
 .products h3, .more-products h3 { margin-top: 1rem; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.005em; }
 .products h3 span { display: block; font: 400 .9375rem/1.6 var(--body); color: var(--muted); }
+/* Short description: under the name on touch screens, over the photo on hover or keyboard focus elsewhere */
+.products li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.products .product-photo { grid-area: 1 / 1; }
+.product-note { font-size: .9375rem; line-height: 1.55; color: var(--muted); }
+@media (hover: hover) {
+  /* Plain text straight on the photo. The letters carry their own shadow to stay readable */
+  .product-note {
+    grid-area: 1 / 1; align-self: end; z-index: 1; padding: clamp(1rem, 1.6vw, 1.75rem);
+    font-size: 1rem; font-weight: 600; color: var(--white);
+    text-shadow: 0 0 2px #000000d9, 0 0 5px #000000cc, 0 1px 10px #000000b3, 0 0 22px #00000099;
+    opacity: 0; transform: translateY(1rem); transition: opacity .4s, transform .6s var(--ease);
+  }
+  .products li:is(:hover, :focus-visible) .product-note { opacity: 1; transform: none; }
+  :is(.p-polos, .p-knit) .product-note { font-size: 1.125rem; }
+  /* The cardigan sits on a pale ground, so its text is dark */
+  .p-knit .product-note { color: var(--navy); text-shadow: none; }
+}
 .collection-intro { grid-area: 1 / 8 / 2 / -1; }
 .collection-intro .lead { max-width: 28rem; margin-top: 1.5rem; }
 .p-polos { grid-area: 1 / 1 / 3 / span 6; }
