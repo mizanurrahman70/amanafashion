@@ -514,6 +514,14 @@ address { font-style: normal; }
 .footer-name { display: block; width: 100%; height: auto; }
 .footer-name text { font: 700 150px/1 var(--sans); fill: #c3e8f8; }
 
+/* ---------- Message button, fixed at the bottom right of every page ---------- */
+.chat { position: fixed; right: clamp(1rem, 2vw, 2rem); bottom: clamp(1rem, 2vw, 2rem); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; color: var(--charcoal); background: var(--orange); border-radius: 50%; box-shadow: 0 4px 14px #00107d33; transition: transform .35s var(--ease); }
+.chat svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.chat:hover { transform: translateY(-3px); }
+/* On wide screens it sits in the page margin, clear of the content */
+@media (min-width: 1100px) { .chat { width: 3rem; height: 3rem; right: max(.5rem, calc((var(--gutter) - 3rem) / 2)); } }
+@media print { .chat { display: none; } }
+
 /* ---------- Motion ----------
    Nothing here runs for visitors who ask for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
