@@ -19,7 +19,7 @@ if (root.classList.contains('intro-on')) {
   Promise.race([document.fonts.load('700 112px Manrope'), new Promise(r => setTimeout(r, 1000))]).catch(() => {}).then(() => {
     if (!root.classList.contains('intro-on')) return;
     root.classList.add('intro-go');
-    timer = setTimeout(lift, 2700);
+    timer = setTimeout(lift, 3100);
   });
 }
 
