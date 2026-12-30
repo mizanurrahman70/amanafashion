@@ -85,9 +85,9 @@ if (!calm) {
     seen.observe(name === 'reveal-photo' ? el.parentElement : el);
     near.observe(el.parentElement);
   };
-  $$('.process-intro > *, .stat, .stats-lead, .head > *, .page-head h1, .page-head .lead, .about-text, .story-text, .side, .collection-intro, .collection-note, .quote-text, .contact-main, .faq details, .concerns li, .care-head > *, .certs, .clients, .unit-text, .closing-text')
+  $$('.process-intro > *, .stat, .stats-lead, .head > *, .page-head h1, .page-head .lead, .about-text, .story-text, .side, .collection-intro, .collection-note, .quote-text, .contact-title, .office > div, .contact-main, .contact-map, .faq h2, .faq details, .concerns li, .care-head > *, .certs, .clients, .unit-text, .closing-text')
     .forEach(el => reveal(el, 'reveal'));
-  $$('.about-photo .photo, .story-photo, .unit-row > .photo, .trio .photo, .product-photo, .portrait, .quote .photo, .care .photo, .mosaic a')
+  $$('.about-photo .photo, .story-photo, .unit-row > .photo, .trio .photo, .product-photo, .portrait, .quote .photo, .care .photo, .faq-photo, .mosaic a')
     .forEach(el => reveal(el, 'reveal-photo'));
 }
 
